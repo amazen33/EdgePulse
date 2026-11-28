@@ -11,6 +11,11 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 
 ### Changed
 
+- Document the IOT-WO-08 TB promotion checklist and a published-SBOM
+  precheck of CNPG PostgreSQL `18.7-202611230809-minimal-trixie`, which
+  contains the glibc and krb5 fixed package versions. Full candidate scan,
+  signature verification and qualification remain pending; no pin or
+  active exception changes in this preparation.
 - IOT-WO-02 Part C (Amendment 6): move the identity service to Spring Boot
   4.1.2 and Spring Framework 7.0.10, a supported Spring line, with Tomcat
   11.0.27, Jackson 3.1.7, Micrometer 1.17.2 and Commons Logging 1.4.0.
