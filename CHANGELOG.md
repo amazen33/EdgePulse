@@ -14,7 +14,9 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 - Add an IOT-WO-08 Linux evidence job for the CNPG PostgreSQL
   `18.7-202611230809-minimal-trixie` candidate. It compares complete images,
   checks exact package copies and reuses the existing net-improvement and
-  admission policy. Active pins, register entries and exceptions stay
+  admission policy. Retain the successful Linux scan (32 A-7 identities
+  cleared on the candidate), verified publisher signature and draft
+  supplier qualification, including bundled libpq 19.0. Active pins, register entries and exceptions stay
   unchanged; the PGDG server/libpq coverage gap remains explicit.
 - Document the IOT-WO-08 TB promotion checklist and a published-SBOM
   precheck of CNPG PostgreSQL `18.7-202611230809-minimal-trixie`, which

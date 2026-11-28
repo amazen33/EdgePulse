@@ -1,0 +1,180 @@
+{
+  "workOrder": "IOT-WO-08 item 1",
+  "reviewedOn": "2026-11-28",
+  "status": "Draft: five supplier criteria proposed pass for independent review; supplyChain/admission pending promotion",
+  "candidate": "ghcr.io/cloudnative-pg/postgresql@sha256:c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc",
+  "candidateTag": "18.7-202611230809-minimal-trixie",
+  "baseline": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+  "sourceCommit": "f717faecf9c35847402333b1007320f728c74cee",
+  "licence": "Apache-2.0 AND PostgreSQL",
+  "licenceEvidence": "https://github.com/cloudnative-pg/postgres-containers/blob/f717faecf9c35847402333b1007320f728c74cee/LICENSE",
+  "licenceSHA256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "licenceNote": "Container-source LICENSE is Apache-2.0 and byte-identical to the prior qualified build; PostgreSQL server/libpq retain the PostgreSQL licence. Existing composite image licence is unchanged; full image licence admission remains a promotion gate.",
+  "eligibility": {
+    "publishedNoLaterThan": "2026-11-23T08:25:23Z",
+    "eligibleFrom": "2026-12-07T08:25:23Z",
+    "signatureReceipt": "cnpg-postgresql-18.7-202611230809-signature-2026-11-28.json",
+    "eligibleOnReviewDate": false
+  },
+  "criteria": {
+    "maturity": {
+      "result": "pass",
+      "proposed": true,
+      "evidence": "https://www.postgresql.org/docs/release/18.7/",
+      "notes": "Stable PostgreSQL 18.7 (2026-11-12), not beta/RC; same official CNPG operand repository, server major 18, minimal-trixie flavour. Bundled libpq is stable 19.0 (2026-11-19); it does not change the server major. Exact versions independently proven by Linux Syft."
+    },
+    "governance": {
+      "result": "pass",
+      "proposed": true,
+      "evidence": "https://www.cncf.io/projects/cloudnativepg/",
+      "notes": "CNCF project page: CloudNativePG joined 2025-01-21 and moved to Incubating 2026-11-02. The container repository GOVERNANCE.md at the image source commit delegates to CloudNativePG governance. These are supplier governance signals, not EdgePulse runtime acceptance."
+    },
+    "activitySupport": {
+      "result": "pass",
+      "proposed": true,
+      "evidence": "https://www.postgresql.org/support/versioning/",
+      "notes": "Current stable PostgreSQL 18.7; major 18 supported until 2030-11-14. Bundled libpq 19.0 is on a supported major (until 2031-11-19). Official source/image build and verified signing are dated 2026-11-23, within six months. The image is still cooling off."
+    },
+    "securityProcess": {
+      "result": "pass",
+      "proposed": true,
+      "evidence": "https://github.com/cloudnative-pg/cloudnative-pg/blob/2c342f23a8a9ea4911e5097f5fa6404465d48f53/SECURITY.md",
+      "notes": "Private reporting and coordinated disclosure; acknowledgement target 10 business days, initial assessment 4 weeks, closure 6 months. Exact image cosign claim, log proof, trusted chain, workflow identity, OIDC issuer and source commit verification passed. Operator Scorecard 9.5 on 2026-11-27, Security-Policy 10 and Signed-Releases 10; container repository endpoint returned 404, so no operand-specific score is claimed. No regulatory compliance claim."
+    },
+    "adoption": {
+      "result": "pass",
+      "proposed": true,
+      "evidence": "https://github.com/cloudnative-pg/cloudnative-pg/blob/2c342f23a8a9ea4911e5097f5fa6404465d48f53/ADOPTERS.md",
+      "notes": "ADOPTERS.md contains 58 organisation rows; GitHub API on 2026-11-28: 9674 stars and 825 forks. Operator/project-wide signals only, not adoption of this operand image, digest or any EdgePulse deployment."
+    }
+  },
+  "scorecard": {
+    "url": "https://api.securityscorecards.dev/projects/github.com/cloudnative-pg/cloudnative-pg",
+    "sha256": "dec67b5d3856f088ea83c29a6521db103856ea3d23471e61796f13ebb3de1dc4",
+    "bytes": 14522,
+    "score": 9.5,
+    "date": "2026-11-27T17:56:26Z",
+    "repo": {
+      "name": "github.com/cloudnative-pg/cloudnative-pg",
+      "commit": "2c342f23a8a9ea4911e5097f5fa6404465d48f53"
+    },
+    "checks": [
+      {
+        "name": "Security-Policy",
+        "score": 10
+      },
+      {
+        "name": "Signed-Releases",
+        "score": 10
+      }
+    ]
+  },
+  "bundledLibpq": {
+    "version": "19.0-2.pgdg13+1",
+    "releaseDate": "2026-11-19",
+    "release": "https://www.postgresql.org/docs/release/19.0/",
+    "protocolReview": "https://www.postgresql.org/docs/19/protocol.html",
+    "conclusion": "Official protocol documentation supports backward compatibility with protocol 3.0; both server 18 and client 19 support the protocol introduced in 18. Static supplier compatibility review only; client/server runtime tests remain unavailable.",
+    "advisoryReview": "https://www.postgresql.org/support/security/19/",
+    "advisoryObservation": "The official PostgreSQL 19 security table contained zero CVE references on 2026-11-28. Recheck at promotion; this is not proof of absence or automated advisory coverage."
+  },
+  "supplyChain": {
+    "result": "pending",
+    "candidateComparison": "passed",
+    "receipt": "cnpg-postgresql-18.7-202611230809-scan-2026-11-28.json",
+    "candidateFixableCriticalHigh": 0,
+    "candidateKEV": 0,
+    "reason": "Fresh full platform scan on promoted inputs, refreshed upstream/advisory checks, complete licence admission, 14-day eligibility and human review remain required. Image-only comparison does not satisfy platform promotion."
+  },
+  "sourcesObservedOn": "2026-11-28",
+  "sources": {
+    "pg187": {
+      "url": "https://www.postgresql.org/docs/release/18.7/",
+      "sha256": "70456d900bd7eedea5f5d98e5cf3ed76700978a93ffe333616cc397d378fe5a4",
+      "bytes": 113096
+    },
+    "pg190": {
+      "url": "https://www.postgresql.org/docs/release/19.0/",
+      "sha256": "2988c79a4ea90b7f6ca816e2e096c0aaa6f4a92fdf4ee0ade0dd621ba20916ec",
+      "bytes": 165012
+    },
+    "versionPolicy": {
+      "url": "https://www.postgresql.org/support/versioning/",
+      "sha256": "41da46a68d93dbb23cd19c3c88836d9d9c044b4ac2f69cd7f6f5798f29902532",
+      "bytes": 12815
+    },
+    "protocol19": {
+      "url": "https://www.postgresql.org/docs/19/protocol.html",
+      "sha256": "e71ca0a3ae3a98feefceaa1a6eba8e1157397d7f2685ec4e12469c42a8753e5d",
+      "bytes": 20464
+    },
+    "security19": {
+      "url": "https://www.postgresql.org/support/security/19/",
+      "sha256": "d122fdcb19d424e5946f513dc955547a8220a535ab86265b2c890194436b2e86",
+      "bytes": 16806,
+      "cveReferences": 0
+    },
+    "cncf": {
+      "url": "https://www.cncf.io/projects/cloudnativepg/",
+      "sha256": "d833f71084be0b0ff329f636325da718baa5320ac779ab3139b84694f9a05328",
+      "bytes": 178031
+    },
+    "operatorScorecard": {
+      "url": "https://api.securityscorecards.dev/projects/github.com/cloudnative-pg/cloudnative-pg",
+      "sha256": "dec67b5d3856f088ea83c29a6521db103856ea3d23471e61796f13ebb3de1dc4",
+      "bytes": 14522,
+      "score": 9.5,
+      "date": "2026-11-27T17:56:26Z",
+      "repo": {
+        "name": "github.com/cloudnative-pg/cloudnative-pg",
+        "commit": "2c342f23a8a9ea4911e5097f5fa6404465d48f53"
+      },
+      "checks": [
+        {
+          "name": "Security-Policy",
+          "score": 10
+        },
+        {
+          "name": "Signed-Releases",
+          "score": 10
+        }
+      ]
+    },
+    "containerScorecard": {
+      "url": "https://api.securityscorecards.dev/projects/github.com/cloudnative-pg/postgres-containers",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "licence": {
+      "url": "https://github.com/cloudnative-pg/postgres-containers/blob/f717faecf9c35847402333b1007320f728c74cee/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "gitBlobSHA1": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    "governance": {
+      "url": "https://github.com/cloudnative-pg/postgres-containers/blob/f717faecf9c35847402333b1007320f728c74cee/GOVERNANCE.md",
+      "sha256": "07006a15bbc1ecab17aff99f22ecbcc4251ea23bf8488b1da5be7e4b6d8c004d",
+      "bytes": 154,
+      "gitBlobSHA1": "36907163eea1a3a8390e6434372e860e3bf0edac"
+    },
+    "security": {
+      "url": "https://github.com/cloudnative-pg/cloudnative-pg/blob/2c342f23a8a9ea4911e5097f5fa6404465d48f53/SECURITY.md",
+      "sha256": "e110cacc046b07036aaead0bee37200aa3e326823f8ed95dad33ab8018a12308",
+      "bytes": 1852,
+      "gitBlobSHA1": "4ee5e821b44246d11e43845c9371a7c4d9128505"
+    },
+    "adoption": {
+      "url": "https://github.com/cloudnative-pg/cloudnative-pg/blob/2c342f23a8a9ea4911e5097f5fa6404465d48f53/ADOPTERS.md",
+      "sha256": "920db0f0f3a15e4067567681fe7f5d13de0afcf831504328fdc61bc33c0681a3",
+      "bytes": 20275,
+      "gitBlobSHA1": "24044f8be41dcc573b2ceb2c7d913df2b05729d2"
+    },
+    "project": {
+      "url": "https://api.github.com/repos/cloudnative-pg/cloudnative-pg",
+      "sha256": "c969df764feff6b60723027cf3d1f764a2b945a3aecd393ef96653e6ec115f29",
+      "bytes": 7204,
+      "hashScope": "Decoded connector JSON response retained with one trailing LF"
+    }
+  },
+  "remainingOwnerAction": "Independent review of this assessment and supplier proposals, including libpq 19 and the separate PGDG coverage limitation (#71); review the later promotion PR after eligibility and before A-7 expires 2026-12-14.",
+  "boundaries": "No pin, chart, register, SBOM admission, exception, policy or accepted ADR changes. No images run; no deployment, lab, WSL or environment action. PR #75 remains frozen and A-9 inactive."
+}

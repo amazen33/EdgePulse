@@ -1,0 +1,2 @@
+
+[{"critical":{"identity":{"docker-reference":"ghcr.io/cloudnative-pg/postgresql@sha256:c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc"},"image":{"docker-manifest-digest":"sha256:c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]
