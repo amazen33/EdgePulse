@@ -1,0 +1,332 @@
+{
+  "workOrder": "IOT-WO-08 item 1",
+  "observedOn": "2026-11-28",
+  "scope": "Complete Linux amd64 baseline and candidate image comparison; no admission or platform promotion",
+  "candidate": "ghcr.io/cloudnative-pg/postgresql@sha256:c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc",
+  "baseline": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+  "run": "https://github.com/amazen33/EdgePulse/actions/runs/46176609026",
+  "headCommit": "f6ba25a1c349b021d937ce7171e11e09f8339613",
+  "artifact": {
+    "id": 15276210850,
+    "name": "pg-refresh-evidence-46176609026",
+    "sha256": "a669bf9e00bf3b7c104a190d7d5148987e5428f280b0a67677ed097ec0ae6d3d",
+    "url": "https://github.com/amazen33/EdgePulse/actions/runs/46176609026/artifacts/15276210850"
+  },
+  "fileSHA256": {
+    "report.json": "6422f2d77fa99c678b433a8135ba1912c3a6c461008e6dbb6e14acf59777a9c3",
+    "net-improvement.json": "67748f56cce0a8c9b3e2cfadfa8cdfca062bf2a61596ec89a8c7c0680f7ddf84",
+    "package-proof.json": "2a612bcbd55fcc79c8bf566b1ae78c1ef350d76cf5842ef014dbc604dd3a31e8",
+    "findings.json": "e23a2a4ceb2d5dfcff0c9155ba4169819912658bb130dbc1676544a664cc7657",
+    "kev.json": "05be4bfcfd70004c57756f02231e308e4273cd0c0ae513695c91bf45de483b3d",
+    "reviewed/c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc.cdx.json": "a7413ffdab5d01c0dbf715553107e7d7f736be86995790c857726339d8f1695e"
+  },
+  "database": {
+    "built": "2026-11-28T06:20:09Z",
+    "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-11-28T00:20:59Z_1795846809.tar.zst?checksum=sha256%3A20e87eca6bc40cb81914053c71cda4bb2521174e9e8bbf9752cab98ea5cc99a7",
+    "schemaVersion": "v6.1.10",
+    "valid": true
+  },
+  "kev": {
+    "catalogVersion": "2026.11.27",
+    "downloadSHA256": "05be4bfcfd70004c57756f02231e308e4273cd0c0ae513695c91bf45de483b3d",
+    "sha256": "4624ac0dc7ac32984b284f6565477d0f6168a275ee59bda620ff13374b275863"
+  },
+  "toolVersions": {
+    "grype": {
+      "binarySHA256": "e02ba25615668c6bae03473e3c6493b6dfffc2e4e419f65f9bd62555ac10cd0e",
+      "published": "2026-09-17",
+      "sha256": "3fa2dc4b924621ab65404cf08d0b8438d896d80ab949c9d5a4ca283c36004c9b",
+      "version": "0.119.0"
+    },
+    "osv-scanner": {
+      "binarySHA256": "ca69b3d3cd08f889a49dc0a383122f71cc528b83803671df5fd874d97485b108",
+      "published": "2026-09-14",
+      "sha256": "ca69b3d3cd08f889a49dc0a383122f71cc528b83803671df5fd874d97485b108",
+      "version": "2.6.0"
+    },
+    "syft": {
+      "binarySHA256": "15a52d0122953081d16e6695f48055216a4de293bb005948663bb739a63880f9",
+      "published": "2026-09-17",
+      "sha256": "caeedb81fb0491615f1ebd1761e4145d41ee86dd2cc7bf80669f9f5ad9d6133d",
+      "version": "1.52.0"
+    }
+  },
+  "before": {
+    "findings": 503,
+    "severities": {
+      "Critical": 1,
+      "High": 143,
+      "Low": 43,
+      "Medium": 166,
+      "Negligible": 116,
+      "Unknown": 34
+    }
+  },
+  "after": {
+    "findings": 375,
+    "severities": {
+      "Critical": 1,
+      "High": 111,
+      "Low": 31,
+      "Medium": 106,
+      "Negligible": 116,
+      "Unknown": 10
+    }
+  },
+  "netImprovement": true,
+  "newFixableCriticalHigh": [],
+  "newCriticalHighIdentities": [],
+  "candidateFixableCriticalHigh": 0,
+  "blockers": 0,
+  "candidateKEV": 0,
+  "reportOnlyNoFixCriticalHigh": {
+    "Critical": 1,
+    "High": 111
+  },
+  "remainingCritical": {
+    "package": "libxml2",
+    "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+    "vulnerability": "CVE-2026-6653",
+    "fixAvailable": false,
+    "kev": false
+  },
+  "packages": {
+    "baseline": {
+      "libc-bin": [
+        "2.41-12+deb13u4"
+      ],
+      "libc-l10n": [
+        "2.41-12+deb13u4"
+      ],
+      "libc6": [
+        "2.41-12+deb13u4"
+      ],
+      "libgssapi-krb5-2": [
+        "1.21.3-5+deb13u1"
+      ],
+      "libk5crypto3": [
+        "1.21.3-5+deb13u1"
+      ],
+      "libkrb5-3": [
+        "1.21.3-5+deb13u1"
+      ],
+      "libkrb5support0": [
+        "1.21.3-5+deb13u1"
+      ],
+      "libpq5": [
+        "18.7-1.pgdg13+2"
+      ],
+      "locales": [
+        "2.41-12+deb13u4"
+      ],
+      "postgresql-18": [
+        "18.7-1.pgdg13+2"
+      ]
+    },
+    "candidate": {
+      "libc-bin": [
+        "2.41-12+deb13u5"
+      ],
+      "libc-l10n": [
+        "2.41-12+deb13u5"
+      ],
+      "libc6": [
+        "2.41-12+deb13u5"
+      ],
+      "libgssapi-krb5-2": [
+        "1.21.3-5+deb13u2"
+      ],
+      "libk5crypto3": [
+        "1.21.3-5+deb13u2"
+      ],
+      "libkrb5-3": [
+        "1.21.3-5+deb13u2"
+      ],
+      "libkrb5support0": [
+        "1.21.3-5+deb13u2"
+      ],
+      "libpq5": [
+        "19.0-2.pgdg13+1"
+      ],
+      "locales": [
+        "2.41-12+deb13u5"
+      ],
+      "postgresql-18": [
+        "18.7-1.pgdg13+5"
+      ]
+    }
+  },
+  "A7": {
+    "proposalPath": "security/vulnerability-exception-proposals/iot-wo-08-pg-18.7-bridge-2026-11-23.json",
+    "proposalSHA256": "1948cb7a33e2584c35f9d51a5e8cc38fa4b05885a85ea33580295e86a88b2af4",
+    "verifiedCandidateClearedRows": 32,
+    "retiredActiveRows": 0,
+    "expires": "2026-12-14",
+    "identities": [
+      {
+        "package": "libc-bin",
+        "version": "2.41-12+deb13u4",
+        "vulnerability": "CVE-2026-19499"
+      },
+      {
+        "package": "libc-l10n",
+        "version": "2.41-12+deb13u4",
+        "vulnerability": "CVE-2026-19499"
+      },
+      {
+        "package": "libc6",
+        "version": "2.41-12+deb13u4",
+        "vulnerability": "CVE-2026-19499"
+      },
+      {
+        "package": "locales",
+        "version": "2.41-12+deb13u4",
+        "vulnerability": "CVE-2026-19499"
+      },
+      {
+        "package": "libc-bin",
+        "version": "2.41-12+deb13u4",
+        "vulnerability": "CVE-2026-5435"
+      },
+      {
+        "package": "libc-l10n",
+        "version": "2.41-12+deb13u4",
+        "vulnerability": "CVE-2026-5435"
+      },
+      {
+        "package": "libc6",
+        "version": "2.41-12+deb13u4",
+        "vulnerability": "CVE-2026-5435"
+      },
+      {
+        "package": "locales",
+        "version": "2.41-12+deb13u4",
+        "vulnerability": "CVE-2026-5435"
+      },
+      {
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112314"
+      },
+      {
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112314"
+      },
+      {
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112314"
+      },
+      {
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112314"
+      },
+      {
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112320"
+      },
+      {
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112320"
+      },
+      {
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112320"
+      },
+      {
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112320"
+      },
+      {
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112321"
+      },
+      {
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112321"
+      },
+      {
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112321"
+      },
+      {
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112321"
+      },
+      {
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112322"
+      },
+      {
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112322"
+      },
+      {
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112322"
+      },
+      {
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112322"
+      },
+      {
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112323"
+      },
+      {
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112323"
+      },
+      {
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112323"
+      },
+      {
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-112323"
+      },
+      {
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-119079"
+      },
+      {
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-119079"
+      },
+      {
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-119079"
+      },
+      {
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "vulnerability": "CVE-2026-119079"
+      }
+    ]
+  },
+  "coverageLimit": [
+    "The pinned scanners do not match PGDG PostgreSQL server or libpq packages. This image comparison does not resolve PR #71 or establish their advisory coverage."
+  ],
+  "limits": "PGDG server/libpq advisory matching remains unimplemented (#71). The active baseline and its 32 A-7 rows are unchanged. All removals need reconfirmation in a fresh full platform scan at promotion."
+}

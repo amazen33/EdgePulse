@@ -1,0 +1,55 @@
+{
+  "observedOn": "2026-11-28",
+  "candidate": "ghcr.io/cloudnative-pg/postgresql@sha256:c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc",
+  "sourceCommit": "f717faecf9c35847402333b1007320f728c74cee",
+  "result": "passed",
+  "returnCode": 0,
+  "command": [
+    "cosign",
+    "verify",
+    "--certificate-identity",
+    "https://github.com/cloudnative-pg/postgres-containers/.github/workflows/bake_targets.yml@refs/heads/main",
+    "--certificate-oidc-issuer",
+    "https://token.actions.githubusercontent.com",
+    "--certificate-github-workflow-sha",
+    "f717faecf9c35847402333b1007320f728c74cee",
+    "--output",
+    "json",
+    "ghcr.io/cloudnative-pg/postgresql@sha256:c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc"
+  ],
+  "enforcedCertificateIdentity": "https://github.com/cloudnative-pg/postgres-containers/.github/workflows/bake_targets.yml@refs/heads/main",
+  "enforcedOIDCIssuer": "https://token.actions.githubusercontent.com",
+  "insecureOrSkipOptions": [],
+  "claimsVerified": true,
+  "transparencyLogVerified": true,
+  "trustedCertificateChainVerified": true,
+  "verifier": {
+    "version": "3.1.6",
+    "gitCommit": "252f10a80ba871152a12e5ee324ad1e02c85d079",
+    "source": "https://github.com/sigstore/cosign/releases/tag/v3.1.6",
+    "publishedAt": "2026-11-25T22:06:06Z",
+    "asset": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-windows-amd64.exe",
+    "assetSHA256": "0a5abb35f16b18266d6f3991cb69f8933c4449c1eafb475ae57bde554b273ddf",
+    "checksums": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign_checksums.txt",
+    "checksumsSHA256": "b49a1a585b46c225a951e4138da2a233cdd2396867b5aeaa13f6405e7968281d",
+    "trustBootstrap": "Binary and checksum-file hashes matched official GitHub release asset digests; binary also matched checksum entry.",
+    "scope": "Manual task-local verifier in ignored target; not a runtime dependency or a change to the pinned CI toolchain."
+  },
+  "trustedRootSHA256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66",
+  "receiptSHA256": {
+    "cnpg-postgresql-18.7-202611230809-cosign-2026-11-28.json": "9e97f3e833936f05305f5a3aa43aa788f502d95c607d9873d53da42bb23361e3",
+    "cnpg-postgresql-18.7-202611230809-cosign-2026-11-28.log": "e12688f5e8031bcb6100bd0bbe505aeb9efd8739e2485235614bad9b05158a25"
+  },
+  "registry": {
+    "fallbackIndexDigest": "sha256:a37dd86d8cd9d6d9b5f36ed81f8155a25820964a1d44733ec34d83f513d0bdf6",
+    "signatureManifest": "sha256:342e6124c63f202b0bbfc1188ba8e400e40792be60a6ae921af64c0dd0b5df3b",
+    "sigstoreBundleBlob": "sha256:fe09e3a52f76c4dd8546286dba30b82a8bd74285a3a6f0736de713180ea1e7ec",
+    "createdAtUTC": "2026-11-23T08:25:23Z",
+    "rekorIntegratedTimeUTC": "2026-11-23T08:25:23Z"
+  },
+  "publishedNoLaterThan": "2026-11-23T08:25:23Z",
+  "eligibleFrom": "2026-12-07T08:25:23Z",
+  "eligibilityRule": "14 full days after the later verified signature created / Rekor integrated time; no KEV expedite.",
+  "historicalPrecheck": "The merged precheck remains unchanged as an earlier observation. This successful verification supersedes its pending cryptographic-verification status only.",
+  "limits": "Publisher/digest/source verification and publication bound only. No execution, deployment or supplier admission."
+}
