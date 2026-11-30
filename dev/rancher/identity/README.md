@@ -20,6 +20,30 @@ only after those checks pass; evidence is retained even on failure. This
 quarantined candidate does not replace the currently blocked upstream input
 or any required repository gate.
 
+[Run 46529007639](https://github.com/amazen33/EdgePulse/actions/runs/46529007639)
+passed the real build and pinned scan. The derived archive contains zlib
+`1.4-r0`, with **zero Critical, zero fixable High and zero KEV findings**;
+74 non-blocking findings remain visible. No exception was used. The retained
+[candidate record](derived-runtime.candidate.json) freezes that exact image,
+archive, source commit and GitHub artifact IDs rather than silently selecting
+whatever a later rebuild produces. Its full image ZIP and inner tar hash
+were verified without loading or running it.
+
+The image upload completed at 2026-11-30T22:40:33.7181033Z. To avoid truncating
+publication evidence, its conservative clock starts at 22:40:34Z. Fourteen
+complete days end **2026-12-14T22:40:34Z / 2026-12-15T00:40:34+02:00 Cairo**.
+This later candidate clock governs any future selection; the old upstream
+December 4 cutoff cannot be reused. Fresh scans and formal admission are
+still required before use. The current upstream selector remains unchanged
+and blocked; the derived archive is not yet selected or admitted.
+
+Syft leaves the `openjdk` and `jrt-fs` licence arrays empty. The candidate
+record preserves that gap and adds separate primary-source evidence: the
+actual image's GPL/Classpath licence-file hashes match the binary's reported
+upstream source commit, and the bundled JAR has a recorded hash/source link.
+The SBOM is not rewritten. This supports review of a proposed licence record;
+it does not replace owner sign-off or the licence gate.
+
 [The OCI test-tool licence proposal](../../../docs/adr/XXXX-proposed-oci-test-tool-licence-admission.md)
 awaits an owner decision by exact SHA-256. No new policy or admission is
 activated by preparing it. A rebuilt image also needs its own publication

@@ -35,8 +35,7 @@ uses the signed zlib 1.4-r0 APK, SHA-256
 `7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb`.
 The installer runs with build networking disabled and signature checks on;
 no application is run. Its strict candidate scan must prove zero Critical,
-zero fixable High and zero KEV findings. Actual results will be recorded
-after the workflow completes; no passing result is assumed here.
+zero fixable High and zero KEV findings. The verified result is below.
 
 The active upstream image stays blocked until a remediated artifact is
 properly selected and admitted. The rule in
@@ -50,6 +49,55 @@ through December 4 in Cairo, ending at December 4 22:00 UTC / December 5
 00:00 Cairo. A new rebuilt image must have its own auditable publication
 and fourteen-day clock, so its real eligibility may be later. No candidate
 is promoted merely because the upstream cutoff elapses.
+
+### Verified quarantined rebuild
+
+[Run 46529007639](https://github.com/amazen33/EdgePulse/actions/runs/46529007639)
+on source `6e6b3982e5979ef93c8be71766cf72a1916683dc` succeeded. The native
+APK installer accepted the pinned signed package, and the archive's config
+and every layer were checked before pinned Syft/Grype scanned it. zlib is
+**1.4-r0**, with **zero Critical, zero fixable High and zero KEV findings**,
+and 74 total findings retained. No exception was used. Other reviewed
+packages, including Temurin 21.0.13.1+2-LTS, retain their expected versions.
+
+The [frozen candidate record](../../dev/rancher/identity/derived-runtime.candidate.json)
+contains the exact source, inputs, image/archive identities, publication,
+pending policy hash and artifact IDs. Key SHA-256 values:
+
+- Built image ID: `sha256:4a943fcf81d34b91a708cb16ee23e0bc1c3534683035fe8adc8ddffbdd8ef2ba`.
+- Image artifact `15431521032` ZIP: `556ab74ea4c53e5d610a8f7b4c79613c17910aa147f804487b34c3d10888f084`.
+- Inner Docker archive: `3716bf55429223857b343527a34b9cb263389075a25368a1f5fb416b2b93a08d` (372,313,088 bytes).
+- Evidence artifact `15430014735` ZIP: `fb37e91cdef841520ae61d8ebbf0066fdf43e4f48d2570ae3387e06c00715fa5`.
+- Derived Syft JSON: `f3904a675ccfafc2dee299b19ed24bdc2340ef6d7c1951644a4826eac66b5345`.
+
+Both the full published image ZIP and its inner archive were downloaded and
+hash-verified without loading the image. An independent read-only source
+review reported no confirmed findings; it is not owner policy approval or
+runtime acceptance.
+
+Syft's `openjdk` and `jrt-fs` licence observations are empty. Separate manual
+evidence was gathered without rewriting the scanner output: the scanned
+image's three GPL/Classpath licensing files hash-match the actual reported
+source commit `8799347eca78943c35c07c3b1842df37f0467f11`. The retained candidate
+record includes those exact files, upstream URLs/hashes and the bundled
+`jrt-fs.jar` hash/source header. These are proposed primary-source inputs to
+the later full admission record, not approval of a licence class.
+
+The artifact API records 2026-11-30T22:40:33Z, but the job log records
+successful finalization/upload at 22:40:33.7179800Z / 22:40:33.7181033Z.
+Use the next whole second, **2026-11-30T22:40:34Z**, as the conservative
+publication bound. Its fourteen-day cutoff is therefore
+**2026-12-14T22:40:34Z / 2026-12-15T00:40:34+02:00 Cairo**. The image artifact
+is retained until December 30; a fresh scan is required before any later use.
+
+The derived image remains quarantined and unselected. The current upstream
+selector still fails on its zlib Critical, and the repository licence gate
+still rejects its unregistered OCI input. These failures are not hidden by
+the passing candidate-only workflow. Formal sign-off on policy SHA-256
+`c6b5d584588964defc1a29d6739eb2fbdfa37980e4f091ff142de4d58a243312`, a complete
+artifact admission record, validated built-archive wiring, all required
+gates and the later cutoff remain required. No service or local rehearsal
+was run, and no policy or exception was activated.
 
 Intended files: `dev/rancher/identity/`, `tools/ci/identity_rehearsal.py`, its
 negative tests and `.github/workflows/identity-rehearsal-artifact.yml`.

@@ -79,6 +79,33 @@ class IdentityRehearsalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'explicit timezone'):
             rehearsal.validate_publication(config,datetime(2026,12,5,tzinfo=timezone.utc))
 
+    def test_checked_in_owner_hold_is_preserved(self):
+        config = rehearsal.yaml.safe_load((rehearsal.ROOT/rehearsal.INPUT).read_text(encoding='utf-8'))
+        self.assertEqual('2026-12-04T22:00:00Z',config['ownerNotBefore'])
+        self.assertEqual('pending',config['admission'])
+
+    def test_frozen_candidate_has_its_own_later_clock(self):
+        candidate=json.loads((rehearsal.ROOT/'dev/rancher/identity/derived-runtime.candidate.json').read_text())
+        publication=candidate['publication']
+        config=dict(published=publication['verifiedNoEarlierThanUTC'],
+                    eligibleFrom=publication['eligibleFromUTC'],
+                    ownerNotBefore=candidate['ownerNotBeforeUTC'])
+        eligible=datetime.fromisoformat(config['eligibleFrom'].replace('Z','+00:00'))
+        published=datetime.fromisoformat(config['published'].replace('Z','+00:00'))
+        self.assertEqual(timedelta(days=14),eligible-published)
+        self.assertEqual('2026-12-15T00:40:34+02:00',
+                         eligible.astimezone(timezone(timedelta(hours=2))).isoformat())
+        with self.assertRaisesRegex(ValueError,'cooling off'):
+            rehearsal.validate_publication(config,eligible-timedelta(microseconds=1))
+        rehearsal.validate_publication(config,eligible)
+        self.assertEqual('quarantined-not-selected',candidate['status'])
+        self.assertEqual('pending-owner-signoff',candidate['licenceRule']['status'])
+        proposal=(rehearsal.ROOT/candidate['licenceRule']['proposal']).read_text(encoding='utf-8').encode()
+        self.assertEqual(candidate['licenceRule']['proposalSHA256'],hashlib.sha256(proposal).hexdigest())
+        for path,expected in [('dev/rancher/identity/Dockerfile',candidate['dockerfileSHA256']),
+                              ('dev/rancher/identity/zlib-remediation.lock.json',candidate['inputLockSHA256'])]:
+            self.assertEqual(expected,hashlib.sha256((rehearsal.ROOT/path).read_text(encoding='utf-8').encode()).hexdigest())
+
     def test_unsafe_paths_are_rejected(self):
         for name in ('../outside', '/absolute', 'C:/outside', 'app/../../outside', 'app\\outside', 'secrets.txt',
                      'lib/CON.jar', 'app/./alias', 'app//alias', 'app/trailing.'):
