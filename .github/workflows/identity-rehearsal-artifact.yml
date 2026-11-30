@@ -1,14 +1,6 @@
 name: Identity rehearsal artifact
-on:
-  pull_request:
-    paths:
-      - 'dev/rancher/identity/**'
-      - 'tools/ci/identity_rehearsal.py'
-      - 'tools/ci/tests/test_identity_rehearsal.py'
-      - 'services/identity/**'
-      - 'contracts/identity/**'
-      - 'pom.xml'
-      - '.github/workflows/identity-rehearsal-artifact.yml'
+# Every revision needs its own commit-bound artifact, including evidence-only updates.
+on: [pull_request]
 permissions: {contents: read}
 jobs:
   identity-rehearsal-artifact:
