@@ -99,6 +99,37 @@ def unpack(raw, destination, commit, image):
         return manifest
 
 
+def copy_application(root, destination):
+    classes = root/'services/identity/target/classes'
+    resources = root/'services/identity/src/main/resources'
+    required = {'application.properties', 'log4j2-spring.xml'}
+    generated = {name:(root/'contracts'/path).read_bytes() for name, path in (
+        ('envelope.proto', 'events/v1/envelope.proto'),
+        ('tenant_permissions.proto', 'identity/v1/tenant_permissions.proto'))}
+    copied = set()
+    for source in sorted(classes.rglob('*')):
+        if source.is_symlink():
+            raise ValueError('Compiled classes contain a symlink')
+        if not source.is_file():
+            continue
+        relative = source.relative_to(classes).as_posix()
+        if relative in generated:
+            if source.read_bytes() != generated[relative]:
+                raise ValueError('Generated contract resource differs from reviewed source')
+            continue  # Protobuf sources copied by Maven are not runtime inputs.
+        if relative in required:
+            if source.read_bytes() != (resources/relative).read_bytes():
+                raise ValueError('Application resource differs from reviewed source')
+            copied.add(relative)
+        elif source.suffix != '.class':
+            raise ValueError('Unexpected application resource in rehearsal payload')
+        target = destination/source.relative_to(classes)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    if copied != required or not (destination/'com/edgepulse/platform/identity/IdentityServiceApplication.class').is_file():
+        raise ValueError('Identity application classes or resources are absent')
+
+
 def package(root, out):
     """Use Maven's resolved runtime graph; no new Maven goal or dependency."""
     config = yaml.safe_load((root/INPUT).read_text(encoding='utf-8'))
@@ -111,17 +142,7 @@ def package(root, out):
     payload.mkdir(parents=True, exist_ok=False)
     for name in ('app', 'lib', 'probe'):
         (payload/name).mkdir()
-    for source in sorted((service/'classes').rglob('*')):
-        if source.is_symlink():
-            raise ValueError('Compiled classes contain a symlink')
-        if source.is_file():
-            if source.suffix not in ('.class', '.properties', '.xml'):
-                raise ValueError('Unexpected application resource in rehearsal payload')
-            target = payload/'app'/source.relative_to(service/'classes')
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-    if not (payload/'app/com/edgepulse/platform/identity/IdentityServiceApplication.class').is_file():
-        raise ValueError('Identity application classes are absent')
+    copy_application(root, payload/'app')
     for source in dependencies:
         target = payload/'lib'/source.name
         if target.exists():

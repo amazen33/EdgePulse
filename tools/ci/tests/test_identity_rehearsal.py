@@ -96,6 +96,44 @@ class IdentityRehearsalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Incomplete'):
             self.unpack(self.archive(remove))
 
+    def application_fixture(self, root):
+        files = {
+            'services/identity/src/main/resources/application.properties':b'SYNTHETIC=config',
+            'services/identity/src/main/resources/log4j2-spring.xml':b'<SYNTHETIC/>',
+            'contracts/events/v1/envelope.proto':b'SYNTHETIC envelope',
+            'contracts/identity/v1/tenant_permissions.proto':b'SYNTHETIC permissions',
+            'services/identity/target/classes/com/edgepulse/platform/identity/IdentityServiceApplication.class':b'SYNTHETIC class',
+        }
+        for name, data in list(files.items()):
+            if '/resources/' in name or name.endswith('.proto'):
+                files['services/identity/target/classes/'+Path(name).name] = data
+        for name, data in files.items():
+            path = root/name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+
+    def test_application_payload_omits_only_verified_generated_contract_sources(self):
+        parent = rehearsal.ROOT/'target/identity-rehearsal-tests'
+        parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=parent) as directory:
+            root = Path(directory)
+            self.application_fixture(root)
+            rehearsal.copy_application(root, root/'payload')
+            self.assertEqual({'application.properties', 'log4j2-spring.xml',
+                'com/edgepulse/platform/identity/IdentityServiceApplication.class'},
+                {p.relative_to(root/'payload').as_posix() for p in (root/'payload').rglob('*') if p.is_file()})
+
+    def test_application_payload_rejects_drift_and_unexpected_resources(self):
+        parent = rehearsal.ROOT/'target/identity-rehearsal-tests'
+        parent.mkdir(parents=True, exist_ok=True)
+        for name in ('envelope.proto', 'application.properties', 'application.yml'):
+            with self.subTest(name=name), tempfile.TemporaryDirectory(dir=parent) as directory:
+                root = Path(directory)
+                self.application_fixture(root)
+                (root/'services/identity/target/classes'/name).write_bytes(b'SYNTHETIC unexpected')
+                with self.assertRaisesRegex(ValueError, 'differs|Unexpected'):
+                    rehearsal.copy_application(root, root/'payload')
+
     def test_container_has_no_network_host_ports_or_writable_host_mount(self):
         command = rehearsal.docker_command('SYNTHETIC', 'SYNTHETIC@sha256:'+'1'*64, Path('SYNTHETIC'), 12345, 'SYNTHETIC')
         self.assertEqual('none', command[command.index('--network')+1])
