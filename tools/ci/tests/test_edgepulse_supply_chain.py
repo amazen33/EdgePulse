@@ -222,7 +222,14 @@ class RepositoryWiring(unittest.TestCase):
     def test_every_current_image_is_covered_by_immutable_inventory(self):
         plan = ep.inventory(ep.ROOT)
         # IOT-WO-08 Amendment 2: the paused node is watch-only, not gated.
-        self.assertEqual(len(plan['images']), 6)
+        # The proposed Rancher test runtime is a seventh strict scan input,
+        # even while its separate licence admission remains pending.
+        self.assertEqual(len(plan['images']), 7)
+        rehearsal = 'docker.io/library/eclipse-temurin@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13'
+        self.assertIn(rehearsal, {item['target'] for item in plan['images']})
+        harness_repositories = {item['repository'] for item in
+                                sc.read(ep.ROOT/'security/supply-chain-policy.json')['testHarnessImages']}
+        self.assertNotIn(rehearsal.split('@')[0], harness_repositories)
         self.assertFalse(any(i['target'].startswith('docker.io/kindest/node@') for i in plan['images']))
         expected = set(ep.image_references(ep.ROOT))
         self.assertEqual({i['target'] for i in plan['images']}, expected)

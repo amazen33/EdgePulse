@@ -1,0 +1,36 @@
+name: Identity runtime remediation
+on: [pull_request]
+permissions: {contents: read}
+jobs:
+  identity-runtime-remediation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with: {persist-credentials: false, ref: '${{ github.event.pull_request.head.sha }}'}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12.12'}
+      - run: python -m pip install -r security/requirements.txt
+      - run: python tools/ci/edgepulse_supply_chain.py verify-manifests
+      - run: python tools/ci/stage_tools.py --source . --destination target/scan-tools --only syft grype osv-scanner
+      - run: python -m unittest discover -s tools/ci/tests -p test_identity_runtime_remediation.py -v
+      # Explicitly authorized remediation build; APK runs only in the hosted
+      # build sandbox. No Java application/rehearsal or registry publication.
+      - run: python tools/ci/identity_runtime_remediation.py
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: ${{ always() }}
+        with:
+          name: identity-runtime-remediation-evidence
+          path: |
+            target/identity-runtime-remediation/verification.json
+            target/identity-runtime-remediation/build.stderr.log
+            target/identity-runtime-remediation/scans/
+            !target/identity-runtime-remediation/scans/database/**
+          retention-days: 30
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: identity-runtime-remediation-image
+          path: |
+            target/identity-runtime-remediation/runtime.docker.tar
+            target/identity-runtime-remediation/verification.json
+          retention-days: 30

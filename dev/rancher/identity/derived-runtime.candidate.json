@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "status": "quarantined-not-selected",
+  "sourceCommit": "6e6b3982e5979ef93c8be71766cf72a1916683dc",
+  "workflowRun": 46529007639,
+  "workflowPath": ".github/workflows/identity-runtime-remediation.yml",
+  "imageID": "sha256:4a943fcf81d34b91a708cb16ee23e0bc1c3534683035fe8adc8ddffbdd8ef2ba",
+  "imageArchiveSHA256": "3716bf55429223857b343527a34b9cb263389075a25368a1f5fb416b2b93a08d",
+  "imageArchiveBytes": 372313088,
+  "dockerfileSHA256": "b14edf6c4ae469d57a0a4588301e4012987bbef2426c8d66656202addb3f419f",
+  "inputLockSHA256": "3f63006a9e77f62e0d27148ead2c0bee193095996318527b71865199385f93c3",
+  "imageArtifact": {
+    "id": 15431521032,
+    "name": "identity-runtime-remediation-image",
+    "zipSHA256": "556ab74ea4c53e5d610a8f7b4c79613c17910aa147f804487b34c3d10888f084",
+    "createdAtUTC": "2026-11-30T22:40:33Z",
+    "uploadSucceededAtUTC": "2026-11-30T22:40:33.7181033Z",
+    "expiresAtUTC": "2026-12-30T22:40:23Z"
+  },
+  "evidenceArtifact": {
+    "id": 15430014735,
+    "name": "identity-runtime-remediation-evidence",
+    "zipSHA256": "fb37e91cdef841520ae61d8ebbf0066fdf43e4f48d2570ae3387e06c00715fa5",
+    "syftSHA256": "f3904a675ccfafc2dee299b19ed24bdc2340ef6d7c1951644a4826eac66b5345"
+  },
+  "observedPackages": {
+    "openjdk": "21.0.13.1+2-LTS",
+    "zlib": "1.4-r0",
+    "libcrypto3": "3.5.9-r1",
+    "libssl3": "3.5.9-r1",
+    "openssl": "3.5.9-r1",
+    "libfontenc": "1.1.10-r0"
+  },
+  "scan": {
+    "status": "passed",
+    "totalFindings": 74,
+    "critical": 0,
+    "fixableHigh": 0,
+    "kev": 0,
+    "exceptionsUsed": 0,
+    "kevCatalogVersion": "2026.11.30",
+    "kevDownloadSHA256": "c376a07bbfb5b1b9e59210b4836b47fa7bd3008671f74b925a62e5821538f69f"
+  },
+  "jdkLicenceEvidence": {
+    "status": "primary-file-hashes-verified; admission-pending",
+    "proposedSpdx": "GPL-2.0-only WITH Classpath-exception-2.0",
+    "binaryReportedSourceCommit": "8799347eca78943c35c07c3b1842df37f0467f11",
+    "scannerEmptyObservations": ["openjdk@21.0.13.1+2-LTS", "jrt-fs@21.0.13.1"],
+    "notice": "Preserve the original SBOM. These are separate primary-source observations for owner review, not a fabricated scanner licence or an activated admission.",
+    "files": [
+      {
+        "imagePath": "/opt/java/openjdk/legal/java.base/LICENSE",
+        "sourceURL": "https://raw.githubusercontent.com/adoptium/jdk21u/8799347eca78943c35c07c3b1842df37f0467f11/LICENSE",
+        "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+        "bytes": 19274
+      },
+      {
+        "imagePath": "/opt/java/openjdk/legal/java.base/ADDITIONAL_LICENSE_INFO",
+        "sourceURL": "https://raw.githubusercontent.com/adoptium/jdk21u/8799347eca78943c35c07c3b1842df37f0467f11/ADDITIONAL_LICENSE_INFO",
+        "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+        "bytes": 2114
+      },
+      {
+        "imagePath": "/opt/java/openjdk/legal/java.base/ASSEMBLY_EXCEPTION",
+        "sourceURL": "https://raw.githubusercontent.com/adoptium/jdk21u/8799347eca78943c35c07c3b1842df37f0467f11/ASSEMBLY_EXCEPTION",
+        "sha256": "75292f03bf23d3db7c985aecc191029b93883200721ed23ed34a2e601463df33",
+        "bytes": 1514
+      }
+    ],
+    "jrtFs": {
+      "imagePath": "/opt/java/openjdk/lib/jrt-fs.jar",
+      "sha256": "99ee7a07e82f3bb4cda1ffb01f2d2178b2d234a5d5bf5d2bde2411201c276e74",
+      "sourceExample": "https://raw.githubusercontent.com/adoptium/jdk21u/8799347eca78943c35c07c3b1842df37f0467f11/src/java.base/share/classes/jdk/internal/jrtfs/JrtFileSystemProvider.java",
+      "sourceExampleSHA256": "3db09674513c1d98c6f8dc5300181c62a594e5a870d600e7fbf4149c17447fe7",
+      "sourceHeader": "GPL version 2 only with Classpath exception; distribution notices above are retained"
+    }
+  },
+  "publication": {
+    "source": "https://api.github.com/repos/amazen33/EdgePulse/actions/artifacts/15431521032",
+    "jobLog": "https://github.com/amazen33/EdgePulse/actions/runs/46529007639/job/142237603550",
+    "verifiedNoEarlierThanUTC": "2026-11-30T22:40:34Z",
+    "eligibleFromUTC": "2026-12-14T22:40:34Z",
+    "eligibleFromCairo": "2026-12-15T00:40:34+02:00",
+    "rule": "Ceil the successful upload timestamp to the next whole second, then add fourteen complete days. Do not inherit the parent image's publication date."
+  },
+  "ownerNotBeforeUTC": "2026-12-04T22:00:00Z",
+  "licenceRule": {
+    "status": "pending-owner-signoff",
+    "proposal": "docs/adr/XXXX-proposed-oci-test-tool-licence-admission.md",
+    "proposalSHA256": "c6b5d584588964defc1a29d6739eb2fbdfa37980e4f091ff142de4d58a243312"
+  },
+  "applicationExecuted": false,
+  "promoted": false
+}

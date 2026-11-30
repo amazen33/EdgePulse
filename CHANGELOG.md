@@ -11,6 +11,17 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 
 ### Changed
 
+- Prepare an identity-only Rancher Desktop rehearsal artifact and guarded
+  runner for real REST/gRPC synthetic cases. Runtime-image admission remains
+  pending; no container starts while any required gate is missing or red.
+  TB, PostgreSQL and the paused kind harness are excluded.
+  Propose Temurin 21.0.13.1+2 for this test runtime; the image's full cooling-off
+  ends 2026-12-04T18:10:33.532954Z. The existing CI/compiler pin is unchanged.
+  Its completed Linux scan clears thirteen High blockers; one Critical zlib
+  finding remains, so runtime execution stays blocked.
+  Add a quarantined signed-APK remediation build and strict candidate scan,
+  an unapproved OCI test-tool licence ADR, and a separate owner hold through
+  December 4 in Cairo. No runtime admission or promotion is activated.
 - Document the IOT-WO-08 TB promotion checklist and a published-SBOM
   precheck of CNPG PostgreSQL `18.7-202611230809-minimal-trixie`, which
   contains the glibc and krb5 fixed package versions. Full candidate scan,
