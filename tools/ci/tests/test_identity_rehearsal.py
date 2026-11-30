@@ -1,0 +1,130 @@
+from datetime import datetime, timezone
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
+import zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import identity_rehearsal as rehearsal
+
+
+class IdentityRehearsalTests(unittest.TestCase):
+    def checks(self):
+        return [dict(name=n, status='completed', conclusion='success') for n in rehearsal.REQUIRED]
+
+    def archive(self, mutate=None):
+        files = {'app/SYNTHETIC.class':b'app', 'lib/SYNTHETIC.jar':b'jar',
+                 'probe/IdentityContainerProbe.class':b'probe'}
+        manifest = dict(commit='1'*40, image='SYNTHETIC', files={n:hashlib.sha256(b).hexdigest() for n,b in files.items()})
+        if mutate:
+            mutate(manifest, files)
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, 'w') as z:
+            for name, data in files.items():
+                z.writestr(name, data)
+            z.writestr('manifest.json', json.dumps(manifest))
+        return out.getvalue()
+
+    def unpack(self, raw, commit='1'*40, image='SYNTHETIC'):
+        parent = rehearsal.ROOT/'target/identity-rehearsal-tests'
+        parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=parent) as directory:
+            self.assertTrue(Path(directory).resolve().is_relative_to(parent.resolve()))
+            return rehearsal.unpack(raw, Path(directory)/'payload', commit, image)
+
+    def test_required_checks_cannot_be_missing(self):
+        with self.assertRaisesRegex(ValueError, 'missing'):
+            rehearsal.require_green_checks(self.checks()[:-1])
+
+    def test_failed_or_pending_check_blocks_even_with_successful_duplicate(self):
+        for status, conclusion in [('in_progress', None), ('completed', 'failure'), ('completed', 'skipped')]:
+            values = self.checks()+[dict(name='licence-gate', status=status, conclusion=conclusion)]
+            with self.subTest(status=status, conclusion=conclusion), self.assertRaisesRegex(ValueError, 'not green'):
+                rehearsal.require_green_checks(values)
+
+    def test_all_green_checks_pass(self):
+        rehearsal.require_green_checks(self.checks())
+
+    def test_fourteen_full_days_are_required(self):
+        config = dict(published='2026-11-05T23:18:25Z', eligibleFrom='2026-11-19T23:18:25Z')
+        with self.assertRaisesRegex(ValueError, 'cooling off'):
+            rehearsal.validate_publication(config, datetime(2026,11,19,23,18,24,tzinfo=timezone.utc))
+        rehearsal.validate_publication(config, datetime(2026,11,19,23,18,25,tzinfo=timezone.utc))
+        config['eligibleFrom'] = '2026-11-19T00:00:00Z'
+        with self.assertRaisesRegex(ValueError, 'fourteen complete'):
+            rehearsal.validate_publication(config, datetime(2026,11,30,tzinfo=timezone.utc))
+
+    def test_unsafe_paths_are_rejected(self):
+        for name in ('../outside', '/absolute', 'C:/outside', 'app/../../outside', 'app\\outside', 'secrets.txt'):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                rehearsal.validate_members(['manifest.json', name])
+
+    def test_duplicate_payload_paths_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+            rehearsal.validate_members(['manifest.json', 'app/a', 'app/a'])
+
+    def test_valid_payload_is_bound_to_commit_and_image(self):
+        result = self.unpack(self.archive())
+        self.assertEqual('1'*40, result['commit'])
+        for commit, image in [('2'*40,'SYNTHETIC'), ('1'*40,'SYNTHETIC-other')]:
+            with self.subTest(commit=commit, image=image), self.assertRaisesRegex(ValueError, 'reviewed commit/image'):
+                self.unpack(self.archive(), commit, image)
+
+    def test_tampered_payload_is_rejected(self):
+        raw = self.archive(lambda manifest, files:files.update({'app/SYNTHETIC.class':b'tampered'}))
+        with self.assertRaisesRegex(ValueError, 'integrity'):
+            self.unpack(raw)
+
+    def test_omitted_or_extra_manifest_paths_are_rejected(self):
+        raw = self.archive(lambda manifest, files:manifest['files'].pop('lib/SYNTHETIC.jar'))
+        with self.assertRaisesRegex(ValueError, 'every file'):
+            self.unpack(raw)
+
+    def test_missing_application_runtime_or_probe_is_rejected(self):
+        def remove(manifest, files):
+            del files['probe/IdentityContainerProbe.class']
+            del manifest['files']['probe/IdentityContainerProbe.class']
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            self.unpack(self.archive(remove))
+
+    def test_container_has_no_network_host_ports_or_writable_host_mount(self):
+        command = rehearsal.docker_command('SYNTHETIC', 'SYNTHETIC@sha256:'+'1'*64, Path('SYNTHETIC'), 12345, 'SYNTHETIC')
+        self.assertEqual('none', command[command.index('--network')+1])
+        self.assertIn('--read-only', command)
+        self.assertIn('--cap-drop=ALL', command)
+        self.assertIn('no-new-privileges=true', command)
+        self.assertTrue(command[command.index('--mount')+1].endswith(',readonly'))
+        self.assertNotIn('--privileged', command)
+        self.assertNotIn('--publish', command)
+        self.assertNotIn('-p', command)
+        self.assertNotIn('--volume', command)
+        self.assertEqual('12345:0', command[command.index('--user')+1])
+        self.assertEqual('default', command[command.index('--context')+1])
+
+    def test_non_windows_local_target_is_rejected_before_any_command(self):
+        with patch.object(rehearsal.sys, 'platform', 'linux'), patch.object(rehearsal, 'call') as command:
+            with self.assertRaisesRegex(ValueError, 'authorized Windows'):
+                rehearsal.rancher_preflight()
+        command.assert_not_called()
+
+    def test_pending_admission_blocks_before_rancher_access(self):
+        commit = '1'*40
+        workflow = dict(head_sha=commit, conclusion='success', path='.github/workflows/identity-rehearsal-artifact.yml')
+        def github(path):
+            return workflow if path.startswith('actions/') else dict(check_runs=self.checks())
+        with patch.object(rehearsal, 'gh', side_effect=github), \
+                patch.object(rehearsal, 'call', side_effect=[SimpleNamespace(stdout=commit.encode()), SimpleNamespace(stdout=b'')]), \
+                patch.object(rehearsal, 'rancher_preflight') as preflight:
+            with self.assertRaisesRegex(ValueError, 'admission is pending'):
+                rehearsal.run(rehearsal.ROOT, 1)
+        preflight.assert_not_called()
+
+
+if __name__ == '__main__':
+    unittest.main()

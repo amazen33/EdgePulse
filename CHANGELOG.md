@@ -11,6 +11,10 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 
 ### Changed
 
+- Prepare an identity-only Rancher Desktop rehearsal artifact and guarded
+  runner for real REST/gRPC synthetic cases. Runtime-image admission remains
+  pending; no container starts while any required gate is missing or red.
+  TB, PostgreSQL and the paused kind harness are excluded.
 - Document the IOT-WO-08 TB promotion checklist and a published-SBOM
   precheck of CNPG PostgreSQL `18.7-202611230809-minimal-trixie`, which
   contains the glibc and krb5 fixed package versions. Full candidate scan,
