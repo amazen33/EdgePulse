@@ -17,6 +17,8 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
   TB, PostgreSQL and the paused kind harness are excluded.
   Propose Temurin 21.0.13.1+2 for this test runtime; the image's full cooling-off
   ends 2026-12-04T18:10:33.532954Z. The existing CI/compiler pin is unchanged.
+  Its completed Linux scan clears thirteen High blockers; one Critical zlib
+  finding remains, so runtime execution stays blocked.
 - Document the IOT-WO-08 TB promotion checklist and a published-SBOM
   precheck of CNPG PostgreSQL `18.7-202611230809-minimal-trixie`, which
   contains the glibc and krb5 fixed package versions. Full candidate scan,

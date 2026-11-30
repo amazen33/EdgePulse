@@ -2,8 +2,8 @@
 
 **Status:** Proposal; the owner authorized an identity-only deployment/test in
 chat on 2026-11-30. The owner then requested the Java patch update. Actual
-execution remains blocked by the updated image's cooling-off and licence
-admission, and requires a fresh full scan. This document does not approve a
+execution remains blocked by the updated image's remaining Critical zlib
+finding, cooling-off and licence admission. This document does not approve a
 new policy decision.
 
 **Milestone/context:** MS1/MS3 preparation for EdgePulse, an IoT platform in
@@ -64,8 +64,47 @@ identifies `21.0.13.1+2`, published 2026-11-18T15:41:19Z. The proposed
 The strict image inventory and artifact manifest now bind this updated digest.
 The CI/compiler pin stays Temurin 21.0.12.1+1; this is a test-runtime candidate
 update. `admission` remains `pending`. No current finding reduction is claimed
-until the new exact-digest Linux scan completes. The historical evidence below
-belongs to the superseded candidate and remains preserved as such.
+without the new exact-digest Linux scan described below. The later historical
+section belongs to the superseded candidate and remains preserved as such.
+
+### Updated image: verified Linux scan and package proof
+
+[Run 46519705718](https://github.com/amazen33/EdgePulse/actions/runs/46519705718)
+completed its full scan and wrote `report.json` for code head
+`21775f0d5e87aff2f932d094861b377a413e6fc9`, tested merge
+`ed06dca6a367341d88faaa7e800963c3f21d1d2b`. The image SBOM identifies
+OpenJDK/Temurin `21.0.13.1+2-LTS` on Alpine 3.24.4. The gate failed on exactly
+one Critical, with no new fixable High blocker and no KEV:
+
+| Package | Observed version | Result versus superseded candidate |
+| --- | --- | --- |
+| libcrypto3, libssl3, openssl | 3.5.9-r1 | Twelve previous High identities absent |
+| libfontenc | 1.1.10-r0 | One previous High identity absent |
+| zlib | 1.3.2-r1 | Critical CVE-2026-4738 remains; fixed version 1.4-r0 |
+
+The current candidate has 75 findings versus 94 on the prior image; blocking
+identities fall from fourteen to one. All thirteen former High blockers are
+absent from the new report. The full report has 1,562 findings, 64 excepted,
+one blocked and zero KEVs. This is scan-verified candidate evidence only; it
+does not remove anything on main or authorize execution.
+
+The Grype database was built at 2026-11-30T06:29:54Z; the KEV catalogue is
+2026.11.30. Verified scan artifact ID: `15426403178`. SHA-256 values:
+
+- GitHub artifact ZIP: `75e83af3042918b2eae84755b5855c26aa7d9437be99359bb47a170b305f09b2`.
+- Candidate Syft JSON: `cfb365bec8abdf5c480dc7455ac1bd445393a5a4d48f81c3d0cabd12f4382a50`.
+- Candidate CycloneDX JSON: `e3085294fa8505d782e4ecb26dfd6f6619198fdd858e8cbc0cda7e5d4fcddfd5`.
+- Complete report JSON: `7e2bf97a4cdd0d2496e8dd958c3f3368755aee515206c64ae6012bc3f4ac40cb`.
+
+[Artifact run 46519705600](https://github.com/amazen33/EdgePulse/actions/runs/46519705600)
+passed the unchanged 214 identity and 61 contract tests and all 18 rehearsal
+guard tests. Artifact `15427095803` has ZIP SHA-256
+`96c620ed96d3453bceab34637bf38efa48ccd7e7699f7f5efb12eda53d25955b`;
+the inner payload SHA-256 is
+`965a1c26c89139e9fa0ed5ed434b0fcc9ea4120cbda92b51a4d97dde7ff66d04`.
+All 150 payload file hashes verify and the application/probe files match
+the prior verified artifact from `d10fbde`. The new image was scanned, not
+executed; no local functional test is claimed.
 
 ## Superseded candidate: complete Linux scan evidence on 2026-11-30
 

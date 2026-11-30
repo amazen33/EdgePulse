@@ -6,8 +6,9 @@ receipt. The test uses real loopback REST and TCP gRPC inside one container.
 No host port is published and container networking is disabled.
 
 **Status: prepared, blocked before execution.** The updated Temurin OCI image
-is cooling off until 2026-12-04T18:10:33.532954Z and is not admitted by the
-licence gate. A fresh full scan is required. `runtime.yaml` intentionally says
+still has one blocking Critical in zlib, is cooling off until
+2026-12-04T18:10:33.532954Z and is not admitted by the licence gate.
+`runtime.yaml` intentionally says
 `admission: pending`. The local runner also requires all five existing GitHub
 checks to pass on the exact source commit; it has no bypass option.
 
@@ -72,8 +73,14 @@ vulnerability scans remain strict ADR 0014 checks.
 The superseded `21.0.13_9-jdk-alpine-3.24` candidate's first complete Linux
 scan, [run 46508572853](https://github.com/amazen33/EdgePulse/actions/runs/46508572853),
 found one fixable Critical (zlib CVE-2026-4738) and thirteen fixable High
-package findings on its old digest. Those results do not establish the updated
-candidate's package versions or status. Record the updated image's actual
-Linux scan and SBOM evidence before claiming a reduction. Execution still
-requires a fixed, cooled-off and admitted runtime; do not create an exception
-for this test.
+package findings on its old digest.
+
+The updated image's completed [Linux scan 46519705718](https://github.com/amazen33/EdgePulse/actions/runs/46519705718)
+confirms Temurin `21.0.13.1+2-LTS`. OpenSSL/libcrypto3/libssl3 `3.5.9-r1` and
+libfontenc `1.1.10-r0` clear all thirteen previous High blockers. zlib remains
+`1.3.2-r1`, so Critical CVE-2026-4738 still blocks; the scanner reports
+`1.4-r0` as the fixed package version. The updated digest has 75 findings and
+zero KEVs, with exactly that one blocker. This is a candidate-only reduction;
+main and the 64 existing exceptions are unchanged. Execution still requires
+a fixed, cooled-off and admitted runtime; do not create an exception for this
+test.
