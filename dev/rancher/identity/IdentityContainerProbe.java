@@ -45,6 +45,7 @@ public final class IdentityContainerProbe {
     private static final List<Map<String, Object>> RESULTS = new ArrayList<>();
     private static final List<String> TOKENS = new ArrayList<>();
     private static final StringBuilder LOGS = new StringBuilder();
+    private static volatile boolean logOverflow;
     private static final Set<String> CORRELATION_IDS = new HashSet<>();
     private static final HttpClient HTTP = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(2)).build();
@@ -167,7 +168,10 @@ public final class IdentityContainerProbe {
                 try (var lines = child.inputReader(StandardCharsets.UTF_8)) {
                     String line;
                     while ((line = lines.readLine()) != null) {
-                        synchronized (LOGS) { if (LOGS.length() < 1_000_000) LOGS.append(line).append('\n'); }
+                        synchronized (LOGS) {
+                            if (LOGS.length()+line.length() > 1_000_000) logOverflow = true;
+                            else LOGS.append(line).append('\n');
+                        }
                     }
                 } catch (Exception ignored) { /* Failure is checked through process and request status. */ }
             });
@@ -207,6 +211,7 @@ public final class IdentityContainerProbe {
                     403, Status.Code.PERMISSION_DENIED);
             rejected("empty_subject", TENANT, "", good, 400, Status.Code.INVALID_ARGUMENT);
             synchronized (LOGS) {
+                check(!logOverflow, "application logs exceeded the review bound");
                 for (String value : TOKENS) check(LOGS.indexOf(value) < 0, "bearer token leaked to application logs");
                 check(LOGS.indexOf(key.getPrivateExponent().toString()) < 0, "private key leaked to application logs");
             }

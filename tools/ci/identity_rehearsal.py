@@ -55,11 +55,15 @@ def validate_publication(config, now):
 
 
 def validate_members(names):
-    if len(names) != len(set(names)):
+    if len(names) > 10000:
+        raise ValueError('Too many payload paths')
+    if len(names) != len({name.casefold() for name in names}):
         raise ValueError('Duplicate payload paths')
+    reserved = {'CON', 'PRN', 'AUX', 'NUL'} | {v+str(n) for v in ('COM', 'LPT') for n in range(1,10)}
     for name in names:
         path = PurePosixPath(name)
-        if path.is_absolute() or '..' in path.parts or '\\' in name or ':' in name or not path.parts:
+        if path.is_absolute() or '..' in path.parts or '\\' in name or ':' in name or not path.parts \
+                or path.as_posix() != name or any(p.endswith(('.', ' ')) or p.split('.')[0].upper() in reserved for p in path.parts):
             raise ValueError('Unsafe payload path')
         if name != 'manifest.json' and path.parts[0] not in {'app', 'lib', 'probe'}:
             raise ValueError('Unexpected payload input')
@@ -111,6 +115,8 @@ def package(root, out):
         if source.is_symlink():
             raise ValueError('Compiled classes contain a symlink')
         if source.is_file():
+            if source.suffix not in ('.class', '.properties', '.xml'):
+                raise ValueError('Unexpected application resource in rehearsal payload')
             target = payload/'app'/source.relative_to(service/'classes')
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)

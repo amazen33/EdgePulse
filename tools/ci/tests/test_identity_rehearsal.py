@@ -61,13 +61,16 @@ class IdentityRehearsalTests(unittest.TestCase):
             rehearsal.validate_publication(config, datetime(2026,11,30,tzinfo=timezone.utc))
 
     def test_unsafe_paths_are_rejected(self):
-        for name in ('../outside', '/absolute', 'C:/outside', 'app/../../outside', 'app\\outside', 'secrets.txt'):
+        for name in ('../outside', '/absolute', 'C:/outside', 'app/../../outside', 'app\\outside', 'secrets.txt',
+                     'lib/CON.jar', 'app/./alias', 'app//alias', 'app/trailing.'):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 rehearsal.validate_members(['manifest.json', name])
 
     def test_duplicate_payload_paths_are_rejected(self):
         with self.assertRaisesRegex(ValueError, 'Duplicate'):
             rehearsal.validate_members(['manifest.json', 'app/a', 'app/a'])
+        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+            rehearsal.validate_members(['manifest.json', 'app/A', 'app/a'])
 
     def test_valid_payload_is_bound_to_commit_and_image(self):
         result = self.unpack(self.archive())
@@ -124,6 +127,27 @@ class IdentityRehearsalTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'admission is pending'):
                 rehearsal.run(rehearsal.ROOT, 1)
         preflight.assert_not_called()
+
+    def test_cleanup_refuses_a_foreign_label(self):
+        result = SimpleNamespace(returncode=0, stdout=b'{"com.edgepulse.rehearsal":"SYNTHETIC-other"}')
+        with patch.object(rehearsal, 'call', return_value=result) as command:
+            with self.assertRaisesRegex(ValueError, 'ownership label'):
+                rehearsal.cleanup_owned('SYNTHETIC', 'SYNTHETIC-owner')
+        self.assertEqual(1, command.call_count)
+
+    def test_cleanup_removes_only_its_own_exact_name(self):
+        results = [SimpleNamespace(returncode=0, stdout=b'{"com.edgepulse.rehearsal":"SYNTHETIC-owner"}'),
+                   SimpleNamespace(returncode=0, stdout=b''), SimpleNamespace(returncode=0, stdout=b'')]
+        with patch.object(rehearsal, 'call', side_effect=results) as command:
+            self.assertTrue(rehearsal.cleanup_owned('SYNTHETIC', 'SYNTHETIC-owner'))
+        self.assertEqual(['docker','--context','default','rm','--force','SYNTHETIC'], command.call_args_list[1].args[0])
+        self.assertIn('name=^/SYNTHETIC$', command.call_args_list[2].args[0])
+
+    def test_cleanup_daemon_error_is_not_reported_as_absence(self):
+        missing = SimpleNamespace(returncode=1, stdout=b'')
+        with patch.object(rehearsal, 'call', side_effect=[missing, ValueError('Command failed')]):
+            with self.assertRaises(ValueError):
+                rehearsal.cleanup_owned('SYNTHETIC', 'SYNTHETIC-owner')
 
 
 if __name__ == '__main__':
