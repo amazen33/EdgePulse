@@ -52,6 +52,12 @@ def validate_publication(config, now):
         raise ValueError('Image publication needs fourteen complete days')
     if now < eligible:
         raise ValueError('Image is still cooling off')
+    if config.get('ownerNotBefore'):
+        owner_hold = datetime.fromisoformat(config['ownerNotBefore'].replace('Z', '+00:00'))
+        if owner_hold.tzinfo is None:
+            raise ValueError('Owner promotion hold requires an explicit timezone')
+        if now < owner_hold:
+            raise ValueError('Owner promotion hold has not elapsed')
 
 
 def validate_members(names):

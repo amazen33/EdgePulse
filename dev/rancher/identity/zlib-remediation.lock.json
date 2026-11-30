@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "purpose": "Quarantined candidate build and scan only; no runtime admission",
+  "platform": "linux/amd64",
+  "baseImage": "docker.io/library/eclipse-temurin@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13",
+  "apk": {
+    "name": "zlib",
+    "version": "1.4-r0",
+    "architecture": "x86_64",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/zlib-1.4-r0.apk",
+    "sha256": "7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb",
+    "bytes": 56761,
+    "licence": "Zlib",
+    "indexSource": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz",
+    "observedLastModified": "Fri, 06 Nov 2026 18:22:14 GMT"
+  },
+  "expectedPackages": {
+    "openjdk": "21.0.13.1+2-LTS",
+    "libcrypto3": "3.5.9-r1",
+    "libssl3": "3.5.9-r1",
+    "openssl": "3.5.9-r1",
+    "libfontenc": "1.1.10-r0",
+    "zlib": "1.4-r0"
+  }
+}

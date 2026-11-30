@@ -5,6 +5,26 @@ production image, Kubernetes deployment, database integration or milestone
 receipt. The test uses real loopback REST and TCP gRPC inside one container.
 No host port is published and container networking is disabled.
 
+## Quarantined zlib remediation
+
+The owner authorized a hosted-CI rebuild on 2026-12-01. `Dockerfile` and
+`zlib-remediation.lock.json` pin the existing upstream image and Alpine's
+signed zlib 1.4-r0 APK. Only the APK installer runs during the network-disabled
+build. The workflow does not run Java, a service or the local rehearsal.
+
+The new `Identity runtime remediation` workflow saves the resulting image,
+checks its config and every layer, runs pinned Syft/Grype and requires zero
+Critical findings, zero fixable High findings and zero KEV matches. Native
+APK signature verification remains enabled. It uploads an image artifact
+only after those checks pass; evidence is retained even on failure. This
+quarantined candidate does not replace the currently blocked upstream input
+or any required repository gate.
+
+[The OCI test-tool licence proposal](../../../docs/adr/XXXX-proposed-oci-test-tool-licence-admission.md)
+awaits an owner decision by exact SHA-256. No new policy or admission is
+activated by preparing it. A rebuilt image also needs its own publication
+record and full cooling-off; it cannot inherit its parent's release clock.
+
 **Status: prepared, blocked before execution.** The updated Temurin OCI image
 still has one blocking Critical in zlib, is cooling off until
 2026-12-04T18:10:33.532954Z and is not admitted by the licence gate.
@@ -56,6 +76,9 @@ other workload is removed. The redacted result stays under the ignored
 At the owner's request on 2026-11-30, `runtime.yaml` proposes official Temurin
 `21.0.13.1_2-jdk-alpine-3.24`, published 2026-11-20T18:10:33.532954Z and
 eligible after 2026-12-04T18:10:33.532954Z (20:10:33.532954 Africa/Cairo).
+The separate owner hold blocks the entire December 4 Cairo calendar day:
+`ownerNotBefore: 2026-12-04T22:00:00Z`, or December 5 at 00:00 Cairo. All
+licence and vulnerability conditions remain independent blockers.
 The repository's compiler/CI JDK pin stays unchanged. The proposed runtime
 is a newer Java 21 security patch and has an Alpine userspace; neither is
 silently promoted to the product runtime baseline.

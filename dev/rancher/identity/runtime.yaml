@@ -5,6 +5,7 @@ platform: linux/amd64
 tag: 21.0.13.1_2-jdk-alpine-3.24
 published: '2026-11-20T18:10:33.532954Z'
 eligibleFrom: '2026-12-04T18:10:33.532954Z'
+ownerNotBefore: '2026-12-04T22:00:00Z'
 publicationSource: https://hub.docker.com/v2/namespaces/library/repositories/eclipse-temurin/tags/21.0.13.1_2-jdk-alpine-3.24
 admission: pending
 scope: disposable identity-only test runtime; never an EdgePulse delivery image

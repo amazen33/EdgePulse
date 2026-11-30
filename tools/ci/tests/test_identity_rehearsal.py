@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import io
 import json
@@ -59,6 +59,25 @@ class IdentityRehearsalTests(unittest.TestCase):
         config['eligibleFrom'] = '2026-11-19T00:00:00Z'
         with self.assertRaisesRegex(ValueError, 'fourteen complete'):
             rehearsal.validate_publication(config, datetime(2026,11,30,tzinfo=timezone.utc))
+
+    def test_owner_hold_extends_beyond_image_cooling_off(self):
+        config = dict(published='2026-11-20T18:10:33.532954Z',
+                      eligibleFrom='2026-12-04T18:10:33.532954Z',
+                      ownerNotBefore='2026-12-04T22:00:00Z')
+        for now in (datetime(2026,12,4,18,10,33,532954,tzinfo=timezone.utc),
+                    datetime(2026,12,4,21,59,59,999999,tzinfo=timezone.utc)):
+            with self.subTest(now=now), self.assertRaisesRegex(ValueError, 'Owner promotion hold'):
+                rehearsal.validate_publication(config, now)
+        boundary=datetime(2026,12,4,22,tzinfo=timezone.utc)
+        rehearsal.validate_publication(config,boundary)
+        self.assertEqual('2026-12-05T00:00:00+02:00',
+                         boundary.astimezone(timezone(timedelta(hours=2))).isoformat())
+
+    def test_owner_hold_requires_explicit_timezone(self):
+        config = dict(published='2026-10-01T00:00:00Z',eligibleFrom='2026-10-15T00:00:00Z',
+                      ownerNotBefore='2026-12-04T22:00:00')
+        with self.assertRaisesRegex(ValueError,'explicit timezone'):
+            rehearsal.validate_publication(config,datetime(2026,12,5,tzinfo=timezone.utc))
 
     def test_unsafe_paths_are_rejected(self):
         for name in ('../outside', '/absolute', 'C:/outside', 'app/../../outside', 'app\\outside', 'secrets.txt',

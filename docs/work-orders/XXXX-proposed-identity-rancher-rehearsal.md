@@ -26,6 +26,31 @@ readiness must occur in 60 seconds; the container phase is bounded to 15
 minutes including image pull. Retain hashes, statuses and cleanup evidence,
 without bearer tokens, private keys or raw application logs.
 
+### Owner direction on 2026-12-01
+
+The owner requested remediation of zlib 1.3.2-r1 / CVE-2026-4738, formal
+sign-off before relying on the proposed OCI test-tool licence rule, and no
+promotion until after December 4. The new hosted-CI-only remediation recipe
+uses the signed zlib 1.4-r0 APK, SHA-256
+`7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb`.
+The installer runs with build networking disabled and signature checks on;
+no application is run. Its strict candidate scan must prove zero Critical,
+zero fixable High and zero KEV findings. Actual results will be recorded
+after the workflow completes; no passing result is assumed here.
+
+The active upstream image stays blocked until a remediated artifact is
+properly selected and admitted. The rule in
+[the proposed OCI licence ADR](../adr/XXXX-proposed-oci-test-tool-licence-admission.md)
+is **not approved or activated**. The current licence register, policy,
+exceptions, ladder and accepted ADRs are preserved.
+
+The existing upstream age boundary is December 4 at
+18:10:33.532954 UTC / 20:10:33.532954 Cairo. `ownerNotBefore` separately holds
+through December 4 in Cairo, ending at December 4 22:00 UTC / December 5
+00:00 Cairo. A new rebuilt image must have its own auditable publication
+and fourteen-day clock, so its real eligibility may be later. No candidate
+is promoted merely because the upstream cutoff elapses.
+
 Intended files: `dev/rancher/identity/`, `tools/ci/identity_rehearsal.py`, its
 negative tests and `.github/workflows/identity-rehearsal-artifact.yml`.
 No production service source, accepted ADR, gate, schema, ladder, legacy
