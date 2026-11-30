@@ -6,7 +6,8 @@ receipt. The test uses real loopback REST and TCP gRPC inside one container.
 No host port is published and container networking is disabled.
 
 **Status: prepared, blocked before execution.** The proposed Temurin OCI image
-is not admitted by the licence gate. `runtime.yaml` intentionally says
+has fourteen blocking vulnerability findings and is not admitted by the
+licence gate. `runtime.yaml` intentionally says
 `admission: pending`. The local runner also requires all five existing GitHub
 checks to pass on the exact source commit; it has no bypass option.
 
@@ -66,3 +67,9 @@ Owner review must choose an admissible runtime or authorize a narrowly guarded
 OCI test-tool policy amendment. No exception, policy, ladder, accepted ADR or
 existing licence admission is changed by this preparation. Image SBOM and
 vulnerability scans remain strict ADR 0014 checks.
+
+The first complete Linux scan, [run 46508572853](https://github.com/amazen33/EdgePulse/actions/runs/46508572853),
+found one fixable Critical (zlib CVE-2026-4738) and thirteen fixable High
+package findings on this exact candidate. It cannot be executed or admitted
+on the strength of a licence decision alone. Select and scan a fixed,
+cooled-off runtime before resuming; do not create an exception for this test.

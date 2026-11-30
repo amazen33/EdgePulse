@@ -1,8 +1,9 @@
 # Proposed: identity-only Rancher Desktop functional rehearsal
 
 **Status:** Proposal; the owner authorized an identity-only deployment/test in
-chat on 2026-11-30. Actual execution remains blocked by runtime-image licence
-admission. This document does not approve that new policy decision.
+chat on 2026-11-30. Actual execution remains blocked by runtime-image
+vulnerabilities and licence admission. This document does not approve that
+new policy decision.
 
 **Milestone/context:** MS1/MS3 preparation for EdgePulse, an IoT platform in
 foundation development. Existing main is `6ea64b2701ae5162cb7f0309d3a9b13ab8386270`.
@@ -46,6 +47,47 @@ record or exception is changed. All changes go through PR/CI/human review.
 - A registry scan with the hash-verified pinned Windows Syft 1.52.0 failed on
   its known colon-in-cache-filename defect before writing a complete SBOM.
   This is not a successful image scan; the full Linux CI scan is required.
+
+## Complete Linux scan evidence on 2026-11-30
+
+[Run 46508572853](https://github.com/amazen33/EdgePulse/actions/runs/46508572853)
+completed scanning and wrote `report.json`; the gate failed. Its PR source
+head is `eba0c99d55f54393ff68f140464f8a66e91675bf` and its tested merge commit
+is `daab352e6e5172baca36f112b8aa0ac6ee08821c`. The exact proposed Temurin
+digest has 94 findings, no KEV and fourteen blockers. No other target blocks
+in that report; 64 existing exceptions remain unchanged.
+
+| Vulnerability | Severity | Installed package(s) | Required fixed version | Blocking identities |
+| --- | --- | --- | --- | --- |
+| CVE-2026-4738 | Critical | zlib 1.3.2-r1 | 1.4-r0 | 1 |
+| CVE-2026-95692, CVE-2026-107496, CVE-2026-95691, CVE-2026-88823 | High | libcrypto3, libssl3, openssl 3.5.9-r0 | 3.5.9-r1 | 12 |
+| CVE-2026-109908 | High | libfontenc 1.1.9-r0 | 1.1.10-r0 | 1 |
+
+Grype's database was built at 2026-11-30T06:29:54Z; the KEV catalogue is
+2026.11.30. Verified artifact ID: `15422910565`. SHA-256 values:
+
+- GitHub artifact ZIP: `5b6e55a44691b2abf6125c8b5d3dabf4d9f36665409e06da2ee9db23a0e00983`.
+- Candidate Syft JSON: `fb35109b190cacef8ca54e5ced935204dd8a5d4ef61f3efd46ca255f31883a6b`.
+- Candidate CycloneDX JSON: `0d29123bf3e4335c416b9825ac3f48c062c363dc30f41493e20fb95975bbda77`.
+- Complete report JSON: `74c960a54e17180ad67a8667865b0cf251a09019c9e6de3623ff8481c2c92d14`.
+
+These are failed-gate scan evidence, not runtime approval or a successful
+functional test. A fixed runtime must pass cooling-off and a fresh full scan.
+A licence-policy decision cannot waive these findings. Do not add an exception
+or alter a gate to execute this candidate.
+
+[Artifact run 46509639633](https://github.com/amazen33/EdgePulse/actions/runs/46509639633)
+successfully built source `4f79ac1ac9aef2412715bf8e66f3a3759223eeee` with the
+unchanged Temurin 21.0.12.1 CI pin. Maven passed 214 identity and 61 contract
+tests; all 18 rehearsal guard tests passed. The probe compiled but did not
+execute. Artifact `15421409369` has ZIP SHA-256
+`4f890066fbd25c295138cbd70f81853dcda5126d0ec7c39c8f0aa73864e816f9`;
+its inner payload SHA-256 is
+`6e15de276fb584676f84a6cdbe99e1fb84b917802799dfebbfc44be8ce907659`.
+All 150 payload file hashes were checked, including the 60 resolved runtime
+JARs. Application resources match the tracked source bytes; generated Protobuf
+sources and test-framework JARs are absent. Every later source revision needs
+its own successful artifact run before execution.
 
 ## Owner decision required before runtime-image admission
 
