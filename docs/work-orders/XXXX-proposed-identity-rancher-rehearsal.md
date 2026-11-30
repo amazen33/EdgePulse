@@ -1,8 +1,9 @@
 # Proposed: identity-only Rancher Desktop functional rehearsal
 
 **Status:** Proposal; the owner authorized an identity-only deployment/test in
-chat on 2026-11-30. Actual execution remains blocked by runtime-image
-vulnerabilities and licence admission. This document does not approve that
+chat on 2026-11-30. The owner then requested the Java patch update. Actual
+execution remains blocked by the updated image's cooling-off and licence
+admission, and requires a fresh full scan. This document does not approve a
 new policy decision.
 
 **Milestone/context:** MS1/MS3 preparation for EdgePulse, an IoT platform in
@@ -48,7 +49,25 @@ record or exception is changed. All changes go through PR/CI/human review.
   its known colon-in-cache-filename defect before writing a complete SBOM.
   This is not a successful image scan; the full Linux CI scan is required.
 
-## Complete Linux scan evidence on 2026-11-30
+## Updated Java 21 candidate on 2026-11-30
+
+The owner requested the update to the latest Temurin Java 21 patch. Official
+[upstream release metadata](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2)
+identifies `21.0.13.1+2`, published 2026-11-18T15:41:19Z. The proposed
+`21.0.13.1_2-jdk-alpine-3.24` image is a separate publication:
+
+- Index digest: `sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13`.
+- Linux/amd64 child: `sha256:2537ea1d5dea808ac260397dccf99d1c98b386677bb316a7c8554c504d232645`.
+- [Docker Hub publication metadata](https://hub.docker.com/v2/namespaces/library/repositories/eclipse-temurin/tags/21.0.13.1_2-jdk-alpine-3.24): 2026-11-20T18:10:33.532954Z.
+- Fourteen complete days end 2026-12-04T18:10:33.532954Z, or 20:10:33.532954 Africa/Cairo.
+
+The strict image inventory and artifact manifest now bind this updated digest.
+The CI/compiler pin stays Temurin 21.0.12.1+1; this is a test-runtime candidate
+update. `admission` remains `pending`. No current finding reduction is claimed
+until the new exact-digest Linux scan completes. The historical evidence below
+belongs to the superseded candidate and remains preserved as such.
+
+## Superseded candidate: complete Linux scan evidence on 2026-11-30
 
 [Run 46508572853](https://github.com/amazen33/EdgePulse/actions/runs/46508572853)
 completed scanning and wrote `report.json`; the gate failed. Its PR source

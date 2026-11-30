@@ -5,9 +5,9 @@ production image, Kubernetes deployment, database integration or milestone
 receipt. The test uses real loopback REST and TCP gRPC inside one container.
 No host port is published and container networking is disabled.
 
-**Status: prepared, blocked before execution.** The proposed Temurin OCI image
-has fourteen blocking vulnerability findings and is not admitted by the
-licence gate. `runtime.yaml` intentionally says
+**Status: prepared, blocked before execution.** The updated Temurin OCI image
+is cooling off until 2026-12-04T18:10:33.532954Z and is not admitted by the
+licence gate. A fresh full scan is required. `runtime.yaml` intentionally says
 `admission: pending`. The local runner also requires all five existing GitHub
 checks to pass on the exact source commit; it has no bypass option.
 
@@ -52,8 +52,9 @@ other workload is removed. The redacted result stays under the ignored
 
 ## Runtime image decision
 
-`runtime.yaml` proposes official Temurin `21.0.13_9-jdk-alpine-3.24`, published
-2026-11-05T23:18:25.641185Z and eligible after 2026-11-19T23:18:25.641185Z.
+At the owner's request on 2026-11-30, `runtime.yaml` proposes official Temurin
+`21.0.13.1_2-jdk-alpine-3.24`, published 2026-11-20T18:10:33.532954Z and
+eligible after 2026-12-04T18:10:33.532954Z (20:10:33.532954 Africa/Cairo).
 The repository's compiler/CI JDK pin stays unchanged. The proposed runtime
 is a newer Java 21 security patch and has an Alpine userspace; neither is
 silently promoted to the product runtime baseline.
@@ -68,8 +69,11 @@ OCI test-tool policy amendment. No exception, policy, ladder, accepted ADR or
 existing licence admission is changed by this preparation. Image SBOM and
 vulnerability scans remain strict ADR 0014 checks.
 
-The first complete Linux scan, [run 46508572853](https://github.com/amazen33/EdgePulse/actions/runs/46508572853),
+The superseded `21.0.13_9-jdk-alpine-3.24` candidate's first complete Linux
+scan, [run 46508572853](https://github.com/amazen33/EdgePulse/actions/runs/46508572853),
 found one fixable Critical (zlib CVE-2026-4738) and thirteen fixable High
-package findings on this exact candidate. It cannot be executed or admitted
-on the strength of a licence decision alone. Select and scan a fixed,
-cooled-off runtime before resuming; do not create an exception for this test.
+package findings on its old digest. Those results do not establish the updated
+candidate's package versions or status. Record the updated image's actual
+Linux scan and SBOM evidence before claiming a reduction. Execution still
+requires a fixed, cooled-off and admitted runtime; do not create an exception
+for this test.

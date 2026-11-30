@@ -225,7 +225,7 @@ class RepositoryWiring(unittest.TestCase):
         # The proposed Rancher test runtime is a seventh strict scan input,
         # even while its separate licence admission remains pending.
         self.assertEqual(len(plan['images']), 7)
-        rehearsal = 'docker.io/library/eclipse-temurin@sha256:82801f9dcdcbad5a05082aba8c86d1da5b72ccb498e71318b1f91b5a477887b3'
+        rehearsal = 'docker.io/library/eclipse-temurin@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13'
         self.assertIn(rehearsal, {item['target'] for item in plan['images']})
         harness_repositories = {item['repository'] for item in
                                 sc.read(ep.ROOT/'security/supply-chain-policy.json')['testHarnessImages']}

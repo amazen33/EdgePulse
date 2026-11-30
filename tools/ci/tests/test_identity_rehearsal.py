@@ -159,11 +159,21 @@ class IdentityRehearsalTests(unittest.TestCase):
         workflow = dict(head_sha=commit, conclusion='success', path='.github/workflows/identity-rehearsal-artifact.yml')
         def github(path):
             return workflow if path.startswith('actions/') else dict(check_runs=self.checks())
-        with patch.object(rehearsal, 'gh', side_effect=github), \
-                patch.object(rehearsal, 'call', side_effect=[SimpleNamespace(stdout=commit.encode()), SimpleNamespace(stdout=b'')]), \
-                patch.object(rehearsal, 'rancher_preflight') as preflight:
-            with self.assertRaisesRegex(ValueError, 'admission is pending'):
-                rehearsal.run(rehearsal.ROOT, 1)
+        # Isolate admission from the real candidate's changing cooling-off date.
+        parent = rehearsal.ROOT/'target/identity-rehearsal-tests'
+        parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=parent) as directory:
+            root = Path(directory)
+            config = root/rehearsal.INPUT
+            config.parent.mkdir(parents=True, exist_ok=True)
+            config.write_text("published: '2026-10-01T00:00:00Z'\n"
+                              "eligibleFrom: '2026-10-15T00:00:00Z'\n"
+                              "admission: pending\n", encoding='utf-8')
+            with patch.object(rehearsal, 'gh', side_effect=github), \
+                    patch.object(rehearsal, 'call', side_effect=[SimpleNamespace(stdout=commit.encode()), SimpleNamespace(stdout=b'')]), \
+                    patch.object(rehearsal, 'rancher_preflight') as preflight:
+                with self.assertRaisesRegex(ValueError, 'admission is pending'):
+                    rehearsal.run(root, 1)
         preflight.assert_not_called()
 
     def test_cleanup_refuses_a_foreign_label(self):

@@ -1,10 +1,10 @@
 # Proposed identity-only test input. Strict ADR 0014 scanning applies.
 # This is not an admitted image: the runner refuses it until every gate passes.
-image: docker.io/library/eclipse-temurin@sha256:82801f9dcdcbad5a05082aba8c86d1da5b72ccb498e71318b1f91b5a477887b3
+image: docker.io/library/eclipse-temurin@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13
 platform: linux/amd64
-tag: 21.0.13_9-jdk-alpine-3.24
-published: '2026-11-05T23:18:25.641185Z'
-eligibleFrom: '2026-11-19T23:18:25.641185Z'
-publicationSource: https://hub.docker.com/v2/namespaces/library/repositories/eclipse-temurin/tags/21.0.13_9-jdk-alpine-3.24
+tag: 21.0.13.1_2-jdk-alpine-3.24
+published: '2026-11-20T18:10:33.532954Z'
+eligibleFrom: '2026-12-04T18:10:33.532954Z'
+publicationSource: https://hub.docker.com/v2/namespaces/library/repositories/eclipse-temurin/tags/21.0.13.1_2-jdk-alpine-3.24
 admission: pending
 scope: disposable identity-only test runtime; never an EdgePulse delivery image
