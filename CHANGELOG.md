@@ -11,6 +11,9 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 
 ### Changed
 
+- Separate the [PostgreSQL and ThingsBoard promotion reviews](docs/work-orders/IOT-WO-08-promotion-review-2026-12-03.md)
+  from the [proposed MS3 first-start decision](docs/work-orders/IOT-WO-04-ms3-first-start-review-2026-12-03.md).
+  Existing image pins, exceptions and the startup hold remain unchanged.
 - Document the IOT-WO-08 TB promotion checklist and a published-SBOM
   precheck of CNPG PostgreSQL `18.7-202611230809-minimal-trixie`, which
   contains the glibc and krb5 fixed package versions. Full candidate scan,

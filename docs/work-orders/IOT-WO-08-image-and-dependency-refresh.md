@@ -4,6 +4,10 @@
 **Author:** Claude · **Implementer:** Codex, as the Enterprise Senior cloud engineer · **Branch:** `codex/iot-wo-08-refresh`
 **Decision:** ADR 0014 / Twinfra ADR-0049, and IOT-WO-02 Amendment 5.
 
+See the [December 3 promotion review](IOT-WO-08-promotion-review-2026-12-03.md)
+for the two candidate assessments, current deadlines and proposed MS3
+decision. The review grants no promotion or startup permission.
+
 ## Scope
 
 Clear every exception in `security/vulnerability-exceptions.json` whose `workOrder` is `IOT-WO-08`: 287 entries at PR #48, mostly in the kind node, the three Cilium images, the CNPG operator, the TB image, and one executed Maven plugin.
