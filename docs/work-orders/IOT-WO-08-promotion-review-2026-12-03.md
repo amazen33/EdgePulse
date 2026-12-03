@@ -97,6 +97,10 @@ used the existing pins. Keep the two results separate.
 
 ## Evidence required in each promotion
 
+Before either merge, verify that no automatic chart reconciliation would
+start a held workload. The [chart defaults and review requirements](IOT-WO-04-ms3-first-start-review-2026-12-03.md#keep-promotion-separate-from-deployment)
+matter even when the initialization job is disabled.
+
 1. Record the actual base, candidate index and selected platform digest,
    publication evidence, eligibility instant, reviewer and decision. If a
    newer artifact wins, repeat qualification for that artifact.

@@ -36,6 +36,23 @@ replacement dispositions for every continuing blocker. If proposing a
 direct alternative to that promotion sequence, obtain an explicit change
 to the reviewed plan first. Never edit A-9 into a runtime waiver.
 
+### Keep promotion separate from deployment
+
+Before merging either pin change, confirm with the hosting owner that
+nothing will automatically apply the changed chart during the hold.
+Record the reviewed source revision, effective overrides and reconciliation
+status, or evidence that there is no consumer. If the effect of a merge
+is uncertain, hold the promotion until the owner can establish separation.
+
+On the reviewed base, [chart defaults](../../charts/edgepulse-thingsboard/values.yaml)
+enable TB and disable only the optional initialization job. The
+[workload template](../../charts/edgepulse-thingsboard/templates/workload.yaml)
+can still render a one-replica Deployment. The
+[database template](../../charts/edgepulse-thingsboard/templates/database.yaml)
+renders a CNPG Cluster independently. The [Twinfra values](../../charts/edgepulse-thingsboard/values-twinfra.yaml)
+override storage only. These files describe possible effects of applying
+the chart. No live reconciliation state has been verified.
+
 ## Advisory record for the owner
 
 Scope is the [reviewed 4.3.1.9 image and platform manifest](IOT-WO-08-promotion-review-2026-12-03.md)
