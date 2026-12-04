@@ -1,0 +1,5 @@
+tenant,subject,expectedPermissionsJson
+synthetic-tenant-acme-001,synthetic-subject-admin,"[""TENANT_MANAGE"",""TENANT_READ""]"
+synthetic-tenant-acme-001,synthetic-subject-viewer,"[""TENANT_READ""]"
+synthetic-tenant-other-002,synthetic-subject-viewer,[]
+synthetic-tenant-acme-001,synthetic-subject-unassigned,[]
