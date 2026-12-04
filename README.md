@@ -10,7 +10,10 @@ around it, under [ADR 0020](docs/adr/0020-tb-ce-operational-core.md),
 and [migration-manager integration](docs/adr/0022-migration-manager-integration.md).
 The approved roadmap is [MILESTONES.md](MILESTONES.md).
 
-The [local development proposal](docs/adr/XXXX-proposed-local-edgepulse-development.md) and [work package](docs/work-orders/IOT-WO-04-local-development-proposal.md) describe how to develop with Rancher Desktop or Docker independently of Twinfra delivery. Runtime approval remains pending.
+Start with the [local identity checks](dev/local/README.md).
+[ADR 0029](docs/adr/0029-local-edgepulse-development.md) and the
+[local work package](docs/work-orders/IOT-WO-04-local-development.md)
+separate development from Twinfra delivery. Container startup remains on hold.
 
 MS0 Reset: accepted 2026-10-18 ([receipt](docs/acceptance/ms0-reset-2026-10-18.md)); pre-release v2.0.0-alpha.3 (tags v2.0.0-alpha.1 and v2.0.0-alpha.2 were never released). MS2 migration contract v1.0.0-draft: accepted 2026-10-19 ([receipt](docs/acceptance/ms2-migration-contract-v1-2026-10-19.md)); pre-release v2.0.0-alpha.4. MS1 (IOT-WO-02): in progress; licence and supply-chain code/CI foundations are merged ([#46](https://github.com/amazen33/EdgePulse/pull/46), [#48](https://github.com/amazen33/EdgePulse/pull/48)). Part C runtime work precedes Part D quality work under Amendment 5: the Java 21 pin is merged ([#54](https://github.com/amazen33/EdgePulse/pull/54)), and the Spring Boot 4.1 line is [#60](https://github.com/amazen33/EdgePulse/pull/60). MS1 acceptance remains pending.
 [MILESTONES.md](MILESTONES.md) defines the sequence and required receipts;
