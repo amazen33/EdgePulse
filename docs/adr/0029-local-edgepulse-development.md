@@ -1,9 +1,10 @@
-# Local EdgePulse development independent of Twinfra
+# ADR 0029 — Local EdgePulse development independent of Twinfra
 
-**Proposed, 2026-12-04. Owner decision pending.** The owner directed local
-development on Rancher Desktop or Docker. This proposal specifies how to
-implement that direction. It grants no image admission, live action or
-milestone receipt.
+**Accepted for architecture.** The owner confirmed approval after merging
+[PR #80](https://github.com/amazen33/EdgePulse/pull/80) on 4 December 2026.
+The [original proposal](https://github.com/amazen33/EdgePulse/blob/e5fb66bea0da6aac2a1ab31316907af95ba99e2c/docs/adr/XXXX-proposed-local-edgepulse-development.md)
+records the scope. This amends ADR 0021 only for development location.
+Image admission, live action authority and milestone receipts remain separate.
 
 ## Context
 
@@ -13,16 +14,15 @@ places development on Twinfra. Waiting for a shared cluster delays feedback
 on application contracts, persistence and device behavior. Developers
 should be able to reproduce those results from one EdgePulse checkout.
 
-## Proposed decision
+## Decision
 
 Amend the development location in ADR 0021 and add the
-[local work package](../work-orders/IOT-WO-04-local-development-proposal.md)
-to IOT-WO-04. If accepted, allow scoped implementation, review and local
+[local work package](../work-orders/IOT-WO-04-local-development.md)
+to IOT-WO-04. Allow scoped implementation, review and local
 integration without scheduling Twinfra work, acquiring its credentials,
 checking out its repository or waiting for WO-39. Carry unresolved hosting
 checks forward explicitly. Later application work still needs its own
-authorized scope. Update the roadmap dependency wording and repository
-guidance at adoption. Preserve accepted ADR text.
+authorized scope.
 
 Use one [Compose](https://docs.docker.com/compose/) definition against a
 local Linux container engine. Prefer [Rancher Desktop with Moby](https://docs.rancherdesktop.io/ui/preferences/container-engine/general/)

@@ -1,9 +1,10 @@
-# IOT-WO-04 proposed local development work package
+# IOT-WO-04 local development work package
 
-**Draft, 2026-12-04.** This implements the direction in the
-[proposed decision](../adr/XXXX-proposed-local-edgepulse-development.md)
-once accepted. The following files and tests are planned. No launcher,
-runtime permission or acceptance result is delivered by this document.
+[ADR 0029](../adr/0029-local-edgepulse-development.md) adopts the local
+development direction from [PR #80](https://github.com/amazen33/EdgePulse/pull/80).
+The steps below describe planned work. Start with the
+[container-free identity checks](../../dev/local/README.md).
+The Compose stack remains planned and runtime approval remains pending.
 
 ## First development target
 

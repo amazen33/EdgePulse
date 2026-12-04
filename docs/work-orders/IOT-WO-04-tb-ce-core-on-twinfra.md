@@ -1,6 +1,11 @@
 # IOT-WO-04: ThingsBoard CE core on Twinfra (spike and first deployment)
 
-**Status:** Draft, **gated**. Do not start until all of these hold:
+For local development follow the [separate work package](IOT-WO-04-local-development.md).
+For Twinfra hosting use Amendment 2 below, which supersedes the original
+start conditions and changes secret storage and backup for this milestone.
+Neither path authorizes startup under the current exception terms.
+
+**Original hosting prerequisites, superseded by Amendment 2**
 - Twinfra WO-31 is accepted;
 - WO-08 (OpenBao) is merged and live;
 - WO-34 is merged;
