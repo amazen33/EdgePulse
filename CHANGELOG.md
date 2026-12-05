@@ -13,6 +13,7 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 
 - Record the local development decision from [#80](https://github.com/amazen33/EdgePulse/pull/80) as ADR 0029 and link the container-free identity checks. Hosted acceptance and runtime holds remain unchanged.
 - Propose independent local EdgePulse development on Rancher Desktop or Docker, preserving hosted acceptance and the existing startup hold.
+- Validate the [offline Compose plan](dev/local/COMPOSE.md) in CI. No service or image is enabled.
 - Separate the [PostgreSQL and ThingsBoard promotion reviews](docs/work-orders/IOT-WO-08-promotion-review-2026-12-03.md)
   from the [proposed MS3 first-start decision](docs/work-orders/IOT-WO-04-ms3-first-start-review-2026-12-03.md).
   Existing image pins, exceptions and the startup hold remain unchanged.
