@@ -44,7 +44,7 @@ public final class TenantId {
     public static TenantId of(String candidate) {
         if (candidate == null || !VALID_FORMAT.matcher(candidate).matches()) {
             throw new TenantIdValidationException(
-                    "tenant_id must match " + VALID_FORMAT.pattern() + " but was: " + candidate);
+                    "invalid tenant identifier format");
         }
         return new TenantId(candidate);
     }

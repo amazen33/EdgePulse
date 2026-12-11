@@ -67,19 +67,19 @@ public final class TenantPermissionsGrpcService
         try {
             view = getTenantPermissions.getTenantPermissions(toQuery(request));
         } catch (InvalidQueryException ex) {
-            Throwable detail = ex.getCause() != null ? ex.getCause() : ex;
-            LOG.warn("Rejected invalid gRPC request: {}", detail.getMessage());
+
+            LOG.warn("gRPC permission query rejected (invalid_query)");
             responseObserver.onError(
                     Status.INVALID_ARGUMENT.withDescription(CLIENT_SAFE_DETAIL).asRuntimeException());
             return;
         } catch (AuthenticationFailedException ex) {
-            Throwable detail = ex.getCause() != null ? ex.getCause() : ex;
-            LOG.warn("Rejected unauthenticated gRPC request: {}", detail.getMessage());
+
+            LOG.warn("gRPC permission query rejected (authentication_failed)");
             responseObserver.onError(
                     Status.UNAUTHENTICATED.withDescription(AUTHENTICATION_CLIENT_SAFE_DETAIL).asRuntimeException());
             return;
         } catch (AuthorizationDeniedException ex) {
-            LOG.warn("Denied gRPC request: {}", ex.getMessage());
+            LOG.warn("gRPC permission query rejected (authorization_denied)");
             responseObserver.onError(
                     Status.PERMISSION_DENIED.withDescription(AUTHORIZATION_CLIENT_SAFE_DETAIL).asRuntimeException());
             return;

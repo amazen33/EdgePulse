@@ -141,7 +141,7 @@ Key points:
 - **Validation lives in `application`, once.** The adapters pass wire
   values through verbatim. `TenantId.of` failures become
   `port.in.InvalidQueryException` (the domain exception is kept as the
-  cause, for logs); REST maps it to HTTP 400, gRPC to
+  cause retained internally); REST maps it to HTTP 400, gRPC to
   `INVALID_ARGUMENT`, both with the same fixed client-safe text.
 - **One intentional behavior change:** a blank `subjectId` is now
   rejected on both transports. proto3 cannot tell an absent

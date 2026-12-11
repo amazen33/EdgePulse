@@ -81,9 +81,7 @@ import org.slf4j.LoggerFactory;
  *       {@code PolicyDecisionPointTest.aRevokedGrantDeniesFromTheMomentOfRevocation}
  *       separately proves the underlying explicit-{@code Grant}-revocation
  *       path this same call relies on. A deny is an
- *       {@link AuthorizationDeniedException}; the decision's reason and any
- *       grant/rule id are logged for audit, never returned to the
- *       client.</li>
+ *       {@link AuthorizationDeniedException}; the warning records the decision reason and policy version.</li>
  *   <li>Only once permitted does the read proceed exactly as before: role
  *       assignments for the REQUESTED {@code subjectId} (which may be a
  *       different subject than the caller -- this is "what does X hold",
@@ -194,8 +192,8 @@ public final class GetTenantPermissionsService implements GetTenantPermissionsUs
 
         PolicyDecision decision = policyDecisionPoint.decide(request);
         if (!decision.permitted()) {
-            LOG.warn("Denied {} access to tenant {} permissions: {} (policy v{}, detail={})",
-                    caller.subjectId(), tenantId.value(), decision.reason(), decision.policyVersion(), decision.detail());
+            LOG.warn("Permission query denied (reason={}, policyVersion={})",
+                    decision.reason(), decision.policyVersion());
             throw new AuthorizationDeniedException("access denied", null);
         }
     }
