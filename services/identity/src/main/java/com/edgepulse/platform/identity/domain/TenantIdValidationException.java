@@ -22,13 +22,7 @@ package com.edgepulse.platform.identity.domain;
  * directly -- deferred until there is a second such exception to
  * generalize from.
  *
- * <p>This exception's own {@link #getMessage()} is safe to log (it is
- * useful to an operator) but is NOT safe to return to an HTTP client
- * as-is: it embeds {@link TenantId}'s validation regex (see
- * {@link TenantId#of(String)}), which is an internal implementation
- * detail, not API-contract information. Neither driving adapter echoes
- * it (or the wrapping exception's cause) to a client for exactly this
- * reason.
+ * <p>Request adapters log a fixed validation outcome.
  */
 public final class TenantIdValidationException extends IllegalArgumentException {
 

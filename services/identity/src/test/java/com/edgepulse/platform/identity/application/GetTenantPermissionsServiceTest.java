@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.edgepulse.platform.identity.adapter.out.persistence.InMemoryRoleAssignmentRepository;
 import com.edgepulse.platform.identity.domain.TenantId;
 import com.edgepulse.platform.identity.domain.TenantIdValidationException;
+import com.edgepulse.platform.identity.logging.WarningCapture;
 import com.edgepulse.platform.identity.port.in.AuthenticationFailedException;
 import com.edgepulse.platform.identity.port.in.AuthorizationDeniedException;
 import com.edgepulse.platform.identity.port.in.GetTenantPermissionsQuery;
@@ -335,8 +336,15 @@ class GetTenantPermissionsServiceTest {
 
         repository.revoke(SYNTHETIC_TENANT, "synthetic-subject-admin");
 
-        assertThrows(AuthorizationDeniedException.class, () -> service.getTenantPermissions(query),
-                "the very next request after revocation must be denied -- no caching of the earlier grant");
+        try (var log = new WarningCapture(GetTenantPermissionsService.class)) {
+            assertThrows(AuthorizationDeniedException.class, () -> service.getTenantPermissions(query));
+            String output = log.text();
+            assertTrue(output.contains("DENY_NO_ACTIVE_GRANT"));
+            assertFalse(output.contains(SYNTHETIC_TENANT));
+            assertFalse(output.contains("synthetic-subject-admin"));
+            assertFalse(output.contains("synthetic-subject-viewer"));
+            assertFalse(output.contains(ADMIN_TOKEN));
+        }
     }
 
     @Test

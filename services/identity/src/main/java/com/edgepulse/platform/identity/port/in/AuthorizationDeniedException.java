@@ -11,7 +11,7 @@ package com.edgepulse.platform.identity.port.in;
  * <p>Lives in {@code port.in}, not {@code rbac.policy}, for the same reason
  * {@link InvalidQueryException} does. The application layer never returns
  * {@code rbac.policy.PolicyDecision}'s deny reason or the grant/rule id to
- * the client (both may be operationally sensitive); it logs them and
+ * the client. It logs the decision reason and policy version, then
  * rethrows this exception with a fixed, client-safe message.
  *
  * <p>Every driving adapter maps this to its transport's "not authorized"

@@ -28,7 +28,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  * <p>Every response body is fixed text. The exception (and especially its
  * cause -- a validation pattern, a {@code TokenRejectedException.Reason},
  * a {@code PolicyDecision}'s reason and grant/rule id) may carry internal
- * detail; that is logged for operators and never echoed to the client. In
+ * detail. Only the fixed outcome is logged. In
  * particular the 401 and 403 bodies are deliberately identical in shape and
  * say nothing about WHY authentication or authorization failed, so a
  * client cannot distinguish "no such tenant", "your token's audience is
@@ -48,8 +48,8 @@ public class RestExceptionAdvice {
 
     @ExceptionHandler(InvalidQueryException.class)
     public ResponseEntity<Map<String, String>> handleInvalidQuery(InvalidQueryException ex) {
-        Throwable detail = ex.getCause() != null ? ex.getCause() : ex;
-        LOG.warn("Rejected invalid REST request: {}", detail.getMessage());
+
+        LOG.warn("REST permission query rejected (invalid_query)");
 
         return ResponseEntity.badRequest().body(Map.of(
                 "error", ERROR_CODE,
@@ -58,8 +58,8 @@ public class RestExceptionAdvice {
 
     @ExceptionHandler(AuthenticationFailedException.class)
     public ResponseEntity<Map<String, String>> handleAuthenticationFailed(AuthenticationFailedException ex) {
-        Throwable detail = ex.getCause() != null ? ex.getCause() : ex;
-        LOG.warn("Rejected unauthenticated REST request: {}", detail.getMessage());
+
+        LOG.warn("REST permission query rejected (authentication_failed)");
 
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
                 "error", AUTHENTICATION_ERROR_CODE,
@@ -68,7 +68,7 @@ public class RestExceptionAdvice {
 
     @ExceptionHandler(AuthorizationDeniedException.class)
     public ResponseEntity<Map<String, String>> handleAuthorizationDenied(AuthorizationDeniedException ex) {
-        LOG.warn("Denied REST request: {}", ex.getMessage());
+        LOG.warn("REST permission query rejected (authorization_denied)");
 
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of(
                 "error", AUTHORIZATION_ERROR_CODE,

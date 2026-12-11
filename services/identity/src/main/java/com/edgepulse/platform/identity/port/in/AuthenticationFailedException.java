@@ -14,8 +14,7 @@ package com.edgepulse.platform.identity.port.in;
  * layer catches {@code rbac.policy.TokenRejectedException} (from the token
  * verifier) and {@code rbac.policy.AccessTokenValidator}'s own claims
  * rejection and rethrows both as this one, keeping the original as the
- * {@linkplain #getCause() cause} for operator logging -- never for the
- * client (see {@link #getMessage()}).
+ * {@linkplain #getCause() cause}. Adapters log a fixed authentication outcome.
  *
  * <p>Every driving adapter maps this to its transport's "not authenticated"
  * status: HTTP 401 (REST), {@code UNAUTHENTICATED} (gRPC). Distinct from
