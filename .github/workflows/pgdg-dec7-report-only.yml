@@ -1,0 +1,81 @@
+name: CNPG December 7 report-only probe
+on:
+  push:
+    branches:
+      - codex/pgdg-dec7-report-only
+permissions: {contents: read}
+jobs:
+  pgdg-dec7:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12.12'}
+      - run: python tools/ci/stage_tools.py --source . --destination target/scan-tools --only syft grype osv-scanner
+      - name: Verify the image and run the report-only probe
+        env:
+          PYTHONPATH: tools/ci
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          import supply_chain as sc
+          import edgepulse_pgdg as pgdg
+
+          repository = 'ghcr.io/cloudnative-pg/postgresql'
+          digest = 'sha256:549fb90bb0f5ec531b2e26fb3181f94f616e57d3e9661437522f0532860672c9'
+          platform_digest = 'sha256:4f8d030cd461fb13257be5b44cd64dbe0cd84d8984b8cc2b9526b659f0bb7ad7'
+          target = repository + '@' + digest
+          output = Path('target/pgdg-dec7')
+          output.mkdir(parents=True, exist_ok=True)
+          tools = sc.verify_tools(Path('target/scan-tools/bin'))
+          image = dict(target=target, digest=digest, source='registry:' + target, platform='linux/amd64')
+          plan = dict(images=[image])
+          item, = sc.sboms(plan, tools, output / 'cache', output)
+          sbom = sc.read(item['sbom'])
+          if sbom['source']['metadata']['manifestDigest'] != platform_digest:
+              raise ValueError('Syft selected an unexpected platform manifest')
+          sc.write(output / 'artifact-identity.json', dict(
+              reportOnly=True, gitCommit=sc.git(sc.ROOT, 'rev-parse', 'HEAD'),
+              tag='18.7-202612070809-minimal-trixie', target=target, linuxAmd64=platform_digest,
+              sbomSHA256=item['sbomSHA256']))
+          env = dict(os.environ, GRYPE_DB_CACHE_DIR=str((output / 'database').resolve()), GRYPE_DB_AUTO_UPDATE='false')
+          grype = tools['grype']
+          sc.run([grype, 'db', 'update'], output / 'database-update.log', env=env, target=target)
+          sc.run([grype, 'db', 'status', '-o', 'json'], output / 'database.json', env=env, target=target)
+          if sc.read(output / 'database.json').get('valid') is not True:
+              raise ValueError('Grype database is invalid')
+          sc.run([grype, 'sbom:' + item['sbom'], '-o', 'json'],
+                 output / (digest.split(':')[1] + '.grype.json'), env=env, target=target)
+          report = pgdg.probe(plan, tools, output)
+          checked, = report['images']
+          if checked.get('target') != target or 'error' in checked:
+              raise ValueError('The exact-digest PGDG probe did not complete')
+          expected = {
+              ('postgresql-18', '18.7-1.pgdg13+5'): {'postgresql-18', 'postgresql-client-18'},
+              ('postgresql-19', '19.0-2.pgdg13+1'): {'libpq5'},
+          }
+          for group in checked['groups']:
+              packages = expected.pop((group['source'], group['version']), None)
+              if packages is None:
+                  continue
+              if packages != set(group['packages']):
+                  raise ValueError('Unexpected package group')
+              for route in ('upstreamCpeRoute', 'debianRoute'):
+                  if 'error' in group[route]:
+                      raise ValueError('Probe route failed: ' + group['source'] + ' ' + route)
+          if expected:
+              raise ValueError('The probe did not verify the server and libpq separately')
+          print(pgdg.markdown(dict(pgdgCoverage=report)))
+          PY
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: pgdg-dec7-report-only
+          path: |
+            target/pgdg-dec7/
+            !target/pgdg-dec7/database/**
+            !target/pgdg-dec7/cache/**
+          retention-days: 90
