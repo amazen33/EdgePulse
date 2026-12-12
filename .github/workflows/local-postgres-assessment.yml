@@ -1,0 +1,65 @@
+name: Local PostgreSQL assessment
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/local-postgres-assessment.yml'
+      - 'dev/local/COMPOSE.md'
+permissions: {contents: read}
+jobs:
+  assess:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12.12'}
+      - run: python tools/ci/stage_tools.py --source . --destination target/scan-tools --only syft grype
+      - name: Assess exact standalone image digests without running containers
+        env:
+          PYTHONPATH: tools/ci
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          import supply_chain as sc
+
+          out = Path("target/local-postgres-assessment")
+          images = []
+          for digest in (
+              "sha256:21972f924ebcc8ab732377382b38f1c8e192ec060c4a6e52fe6f593ee9b52272",
+              "sha256:d85ae67fe12097155adffdb34affff847446a61d4a0a778179bc648324c1a1af",
+          ):
+              target = f"docker.io/library/postgres@{digest}"
+              images.append({"target": target, "digest": digest, "source": f"registry:{target}"})
+          tools = {name: Path("target/scan-tools/bin") / name for name in ("syft", "grype")}
+          result = sc.scan({"images": images, "lockfiles": []}, tools, out / "cache", out)
+          raw = sc.fetch("https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json")
+          (out / "kev.json").write_bytes(raw)
+          kev = json.loads(raw)
+          kev_ids = {v["cveID"] for v in kev["vulnerabilities"]}
+          summary = {"database": result["database"], "KEV": kev["catalogVersion"], "KEVSHA256": sc.sha(raw)}
+          for item in sc.read(out / "sbom-inventory.json"):
+              findings = [v for v in result["findings"] if v["target"] == item["target"]]
+              summary[item["target"]] = {
+                  "sbomSHA256": item["sbomSHA256"],
+                  "scanSHA256": sc.sha((out / f"{item['digest'].split(':')[1]}.grype.json").read_bytes()),
+                  "findings": len(findings),
+                  "critical": [v for v in findings if v["severity"] == "Critical"],
+                  "fixableHigh": [v for v in findings if v["severity"] == "High" and v["fixAvailable"]],
+                  "kev": [v for v in findings if kev_ids.intersection(v["aliases"])],
+              }
+          sc.write(out / "summary.json", summary)
+          print(json.dumps(summary, indent=2))
+          PY
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: local-postgres-assessment-${{ github.run_id }}
+          path: |
+            target/local-postgres-assessment/
+            !target/local-postgres-assessment/cache/**
+            !target/local-postgres-assessment/database/**
+          retention-days: 90
