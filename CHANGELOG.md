@@ -11,6 +11,8 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 
 ### Changed
 
+- Record the December 12 EdgePulse engineering checkpoint, with release gate and component eligibility evidence. Deployment stays blocked.
+
 - Record the local development decision from [#80](https://github.com/amazen33/EdgePulse/pull/80) as ADR 0029 and link the container-free identity checks. Hosted acceptance and runtime holds remain unchanged.
 - Propose independent local EdgePulse development on Rancher Desktop or Docker, preserving hosted acceptance and the existing startup hold.
 - Separate the [PostgreSQL and ThingsBoard promotion reviews](docs/work-orders/IOT-WO-08-promotion-review-2026-12-03.md)
