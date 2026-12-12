@@ -61,13 +61,14 @@ The Rancher Desktop 1.25.0 installer supplied an unsigned
 `f5dc759702aec5c0602e247aa861d14853216e3f481c4eaaf83621a035ecf92f`.
 Windows Code Integrity event 3077 identifies the enforced
 `VerifiedAndReputableDesktop` policy. Docker's official Compose 5.3.1
-Windows executable was also unsigned after digest verification. Microsoft
+and 5.8.1 Windows executables were also unsigned after digest verification. Microsoft
 documents that Smart App Control has no per-app override. The Rancher
 path needs a Windows-trusted Compose build. Once one is available, confirm
 `docker compose version` and run `docker compose -p edgepulse-review -f dev/local/compose.yaml config --quiet`
 before verifying the Linux engine endpoint. The 11 Python preflight tests
 passed and readiness returned 2.
 [Rancher bundled tools](https://docs.rancherdesktop.io/1.25/references/bundled-utilities/)
+[Docker Compose 5.8.1](https://github.com/docker/compose/releases/tag/v5.8.1)
 [Microsoft Smart App Control](https://support.microsoft.com/en-gb/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
 
 ### Standalone image prechecks, 2026-12-12
@@ -82,16 +83,36 @@ passed and readiness returned 2.
 
 The Alpine image manifests, configs and all layers were independently
 verified by SHA-256. Both configs declare `docker-entrypoint.sh`,
-`postgres`, and `PGDATA=/var/lib/postgresql/18/docker`. The local Windows
-Syft image scan failed on NTFS layer-cache filenames. The local Grype
-database update failed for lack of disk space. The hosted
-`Local PostgreSQL assessment` workflow uses the pinned Linux scanners and
-publishes findings and KEV matches for these digests. Its result is
-candidate evidence. Review the PostgreSQL server and libpq versions
-against upstream advisories and complete exact-image licence qualification
-before selection. Verify non-root initialization and dedicated-volume
-restore after execution is approved. The admission lock has an empty selection.
-[PostgreSQL 18.7 release notes](https://www.postgresql.org/docs/release/18.7/)
+`postgres`, and `PGDATA=/var/lib/postgresql/18/docker`. The source SHA-256
+matches PostgreSQL's published 18.7 source checksum. The server binary
+contains the 18.7 version string. In both images `libpq.so.5.18` has
+SHA-256 `a911acfbdbf7a95420069bef8ab292a6c81e898629c1d47323f8be3e1d0cb60a`.
+Static inspection of `PQlibVersion` returns 180007. Upstream's PostgreSQL
+18 security table on December 12 lists no fix later than 18.7.
+[PostgreSQL source checksum](https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.bz2.sha256)
+[PostgreSQL 18 advisories](https://www.postgresql.org/support/security/18/)
+
+The local Windows Syft scan failed on NTFS layer-cache filenames. The
+local Grype database update ran out of disk space. The pinned Linux scans
+in [run 49025829372](https://github.com/amazen33/EdgePulse/actions/runs/49025829372)
+completed with Grype's December 12 database (06:22:59 UTC) and CISA KEV
+catalog 2026.12.11. The report SHA-256 is
+`68c7ad8dff9da40eccb334368bc49ff2c2989e05059412d96d064338a4e82b87`.
+
+| Image | Findings | Fixable Critical | Fixable High | KEV | Syft SBOM SHA-256 | Grype result SHA-256 |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| Alpine 3.25 | 75 | 3 | 32 | 0 | `5691ef408f55ec8f7dffbcc391a32313813b135e9861d1bb677a70cf13bfd212` | `efacb74d5a0754f4abdabf3270b5ad76c610ae9b2e69bb83a6440b96d8213539` |
+| Alpine 3.24 | 72 | 3 | 35 | 0 | `59300a99822a56a35b2cd993b982c0de78273f3de525cce131158881ef8cf887` | `52561cdf2f0c714711a6e644a39d611245504416c417dd0fcf0c7d04f8b4a9e0` |
+
+Both images carry `gosu` 1.20.0 with Go 1.24.6 in
+`/usr/local/bin/gosu`. Its standard library accounts for the three
+fixable Critical and 32 fixable High findings on each digest. Alpine 3.24
+adds three fixable High BusyBox package findings. Both candidates are
+blocked even after cool-off. A new candidate needs a fresh scan and
+exact-image licence qualification before selection. The supplier SBOMs
+have missing licence declarations and GPL-only package entries for review.
+The admission lock has an empty selection. Non-root initialization and
+dedicated-volume restore require a later authorized run.
 
 ### Local acceptance order
 
