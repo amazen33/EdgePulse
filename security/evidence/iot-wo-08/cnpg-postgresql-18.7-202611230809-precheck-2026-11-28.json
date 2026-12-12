@@ -1,0 +1,81 @@
+{
+  "workOrder": "IOT-WO-08 item 1",
+  "observedOn": "2026-11-28",
+  "status": "Published-SBOM precheck only; full Linux scan and qualification pending",
+  "repository": "ghcr.io/cloudnative-pg/postgresql",
+  "platform": "linux/amd64",
+  "candidate": {
+    "tag": "18.7-202611230809-minimal-trixie",
+    "aliasesObserved": ["18.7-minimal-trixie", "18-minimal-trixie"],
+    "indexDigest": "sha256:c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc",
+    "platformDigest": "sha256:8c0f28c097297a9b463606759d91ce7fc3d032c372f59ac094b0f8f923e5f2c9",
+    "sourceCommit": "f717faecf9c35847402333b1007320f728c74cee",
+    "buildCreatedAtUTC": "2026-11-23T08:09:50Z",
+    "sbomAttestationManifest": "sha256:a372db100a808f82e11d9c79b389e6a3042c64d124b5db9266ad1161f07503bb",
+    "spdxBlob": "sha256:ab5093e44ed8d82a058adc900f173cd31279173860f9c4e4b8fd287aee40f03f",
+    "packages": {
+      "libc-bin": "2.41-12+deb13u5",
+      "libc-l10n": "2.41-12+deb13u5",
+      "libc6": "2.41-12+deb13u5",
+      "locales": "2.41-12+deb13u5",
+      "libgssapi-krb5-2": "1.21.3-5+deb13u2",
+      "libk5crypto3": "1.21.3-5+deb13u2",
+      "libkrb5-3": "1.21.3-5+deb13u2",
+      "libkrb5support0": "1.21.3-5+deb13u2",
+      "postgresql-18": "18.7-1.pgdg13+5",
+      "libpq5": "19.0-2.pgdg13+1"
+    }
+  },
+  "baseline": {
+    "tag": "18.7-202611122305-minimal-trixie",
+    "indexDigest": "sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+    "platformDigest": "sha256:23386dae4122a83a6cc316a3c606779eede73f8245cba5eb69e268ef6b772c24",
+    "sbomAttestationManifest": "sha256:d2a42b80acee34e225fa06cf29e60d3bdab983bc0e331d39ad27249016a99a14",
+    "spdxBlob": "sha256:4ac08e2d8d8713931b904127ab7c21a1d0bacb051151c56ecb1fbb18c57af3ab",
+    "packages": {
+      "libc-bin": "2.41-12+deb13u4",
+      "libc-l10n": "2.41-12+deb13u4",
+      "libc6": "2.41-12+deb13u4",
+      "locales": "2.41-12+deb13u4",
+      "libgssapi-krb5-2": "1.21.3-5+deb13u1",
+      "libk5crypto3": "1.21.3-5+deb13u1",
+      "libkrb5-3": "1.21.3-5+deb13u1",
+      "libkrb5support0": "1.21.3-5+deb13u1",
+      "postgresql-18": "18.7-1.pgdg13+2",
+      "libpq5": "18.7-1.pgdg13+2"
+    }
+  },
+  "publicationMetadata": {
+    "ociReferrersEndpoint": "HTTP 404; read the OCI referrer fallback tag",
+    "fallbackIndexDigest": "sha256:a37dd86d8cd9d6d9b5f36ed81f8155a25820964a1d44733ec34d83f513d0bdf6",
+    "signatureManifest": "sha256:342e6124c63f202b0bbfc1188ba8e400e40792be60a6ae921af64c0dd0b5df3b",
+    "sigstoreBundleBlob": "sha256:fe09e3a52f76c4dd8546286dba30b82a8bd74285a3a6f0736de713180ea1e7ec",
+    "createdAtUTC": "2026-11-23T08:25:23Z",
+    "rekorIntegratedTimeUTC": "2026-11-23T08:25:23Z",
+    "statementSubjectMatchesCandidateIndex": true,
+    "provisionalCoolOffEndsAtUTC": "2026-12-07T08:25:23Z",
+    "cryptographicSignatureAndTransparencyProofVerified": false,
+    "qualification": "Planning bound from observed metadata; verification required before admission"
+  },
+  "evidenceLimits": {
+    "digestChecks": "SHA-256 verified for image indexes, referenced SPDX attestation manifests/blobs and signature manifest/bundle",
+    "fullCandidateScan": "not performed",
+    "netImprovement": "not established",
+    "verifiedExceptionReductions": 0,
+    "unscannedPotentialA7RowReduction": 32,
+    "candidateKEVStatus": "not evaluated",
+    "imageLayersDownloaded": false,
+    "imagesRun": false,
+    "admissionOrPinChanges": false,
+    "coverageGap": "PR #71: current scanners do not match PGDG PostgreSQL server or libpq packages; manual evidence and a separate owner disposition remain necessary"
+  },
+  "sources": [
+    "https://github.com/cloudnative-pg/postgres-containers#build-attestations",
+    "https://ghcr.io/v2/cloudnative-pg/postgresql/manifests/sha256:c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc",
+    "https://ghcr.io/v2/cloudnative-pg/postgresql/blobs/sha256:ab5093e44ed8d82a058adc900f173cd31279173860f9c4e4b8fd287aee40f03f",
+    "https://ghcr.io/v2/cloudnative-pg/postgresql/manifests/sha256-c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc",
+    "https://ghcr.io/v2/cloudnative-pg/postgresql/blobs/sha256:fe09e3a52f76c4dd8546286dba30b82a8bd74285a3a6f0736de713180ea1e7ec",
+    "https://www.postgresql.org/docs/release/19.0/",
+    "https://github.com/amazen33/EdgePulse/pull/71"
+  ]
+}

@@ -21,6 +21,16 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 
 ### Changed
 
+- Record the local development decision from [#80](https://github.com/amazen33/EdgePulse/pull/80) as ADR 0029 and link the container-free identity checks. Hosted acceptance and runtime holds remain unchanged.
+- Propose independent local EdgePulse development on Rancher Desktop or Docker, preserving hosted acceptance and the existing startup hold.
+- Separate the [PostgreSQL and ThingsBoard promotion reviews](docs/work-orders/IOT-WO-08-promotion-review-2026-12-03.md)
+  from the [proposed MS3 first-start decision](docs/work-orders/IOT-WO-04-ms3-first-start-review-2026-12-03.md).
+  Existing image pins, exceptions and the startup hold remain unchanged.
+- Document the IOT-WO-08 TB promotion checklist and a published-SBOM
+  precheck of CNPG PostgreSQL `18.7-202611230809-minimal-trixie`, which
+  contains the glibc and krb5 fixed package versions. Full candidate scan,
+  signature verification and qualification remain pending; no pin or
+  active exception changes in this preparation.
 - IOT-WO-02 Part C (Amendment 6): move the identity service to Spring Boot
   4.1.2 and Spring Framework 7.0.10, a supported Spring line, with Tomcat
   11.0.27, Jackson 3.1.7, Micrometer 1.17.2 and Commons Logging 1.4.0.
@@ -34,9 +44,35 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 - Fetch the pinned Maven 3.9.11 archive from Maven Central after
   `archive.apache.org` became unreachable. The version and SHA-256 pin are
   unchanged, and the bootstrap still verifies the hash before use.
+- Retry the pinned Maven 3.9.11 download in `security/bootstrap_maven.py`
+  after the transient HTTP 404 and HTTP 429 failures of 2026-11-12 and
+  2026-11-16. It makes at most four attempts with exponential backoff
+  (2, 4 and 8 seconds) and honours `Retry-After`, capped at 30 seconds. It
+  retries only HTTP 429, HTTP 5xx, timeouts and connection errors, plus one
+  HTTP 404. A SHA-256 mismatch fails at once, and the last error fails the
+  job. The version, URL and SHA-256 pin are unchanged. Mocked-`urlopen`
+  tests are in `security/tests/test_bootstrap_maven.py`.
 - Sync the main-and-release ruleset file with the live required checks (licence-gate, supply-chain-gate).
 
 ### Security
+
+- IOT-WO-08 A-8: activate eight owner-approved TB 4.3.1.8 rows for its
+  bundled Tomcat 10.1.61 (CVE-2026-116561 and CVE-2026-118028 Critical,
+  blocking since 2026-11-26; six Highs due 2026-12-10), as exact proposal
+  copies with only `approvedBy` changed, expiring 2026-12-23 with A-5.
+  Starting TB voids them.
+
+- IOT-WO-08 item 1: partial refresh of the CNPG PostgreSQL pin to
+  `18.7-202611122305-minimal-trixie` (cool-off ends 2026-11-26T23:16:17Z),
+  with a new ADR-0054 record; `supplyChain` passes on the green gate rerun
+  45668871265 (2026-11-25) with the A-7 rows.
+  The scan clears the apt and zlib1g findings and shows no new fixable
+  High/Critical or KEV. Remove the 35 A-6 rows for the old digest
+  removal-only (59 to 24 entries), retire its register record, and
+  activate the owner-approved A-7 (32 glibc and krb5 High rows for the new
+  digest, exact proposal copies with only `approvedBy` changed, expiring
+  2026-12-14; 24 to 56 entries). PostgreSQL 18.7 brings 52 server CVE fixes that the scanners
+  cannot see.
 
 - IOT-WO-08 A-5 and A-6: remove the eight TB 4.3.1.8 exception copies
   (A-1 to A-4) that expired on 2026-11-19, removal-only. From the 2026-11-23

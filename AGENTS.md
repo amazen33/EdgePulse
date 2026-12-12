@@ -69,6 +69,15 @@ duplicated by design; repeated code is a boundary signal, never grounds to
 reopen a shared JAR. Retained application drafts remain proposals subject
 to the dispositions in docs/adr/README.md and accepted ADRs 0020–0022.
 
+### Local development
+
+Follow [ADR 0029](docs/adr/0029-local-edgepulse-development.md) and the
+[local work package](docs/work-orders/IOT-WO-04-local-development.md).
+Scoped application development can proceed independently of Twinfra.
+Start with [container-free checks](dev/local/README.md). Local evidence
+is level T. Keep hosted receipts, image admission and live authorization
+separate. The kind pause and ThingsBoard startup hold remain in force.
+
 ## Repository layout
 
 ```
