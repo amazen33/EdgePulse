@@ -443,9 +443,35 @@ class HarnessRepository(unittest.TestCase):
         self.assertEqual(sc.sha(payload), '4f270c191a57493eb57fbd839344f6cba8fed6cfcf0710f85ba74cf080b89d2f')
         tomcat = json.loads(payload)['exceptions']
         self.assertEqual(len(tomcat), 8)
+        a7 = [v | {'approvedBy':'amazen33'} for v in pg_187]
+        prior_ledger = subprocess.check_output(
+            ['git', 'show', 'b7bc65f5b9be07e2224278f9e1dea28f5aad3777:security/vulnerability-exceptions.json'],
+            cwd=ep.ROOT,
+        )
+        previous_blocks = blocks(prior_ledger.decode('utf-8'))
+        removed_a7 = [v for v in previous_blocks if json.loads(v) in a7]
+        self.assertEqual([json.loads(v) for v in removed_a7], a7)
+        self.assertEqual(new, [v for v in previous_blocks if v not in removed_a7])
+        archive_path = ep.ROOT/'security/evidence/iot-wo-08/retired-pg-18.7-a7-rows-2026-12-15.json'
+        archive = json.loads(archive_path.read_text(encoding='utf-8'))
+        self.assertEqual(archive['originalLedgerSHA256'], sc.sha(prior_ledger))
+        self.assertEqual(archive['effectiveAtOrAfter'], '2026-12-15T00:00:00Z')
+        self.assertEqual([(r['blockSHA256'], r['row']) for r in archive['removedExceptions']],
+                         [(sc.sha(v.encode('utf-8')), json.loads(v)) for v in removed_a7])
+        self.assertIn(archive['target'], ep.image_references(ep.ROOT))
         self.assertEqual([json.loads(v) for v in new[len(retained):]],
                          [v for v in active if v not in retired_pg]
-                         + [v | {'approvedBy':'amazen33'} for v in pg_187 + tomcat])
+                         + [v | {'approvedBy':'amazen33'} for v in tomcat])
+
+    def test_a7_expires_before_removal_takes_effect(self):
+        legacy = sc.git(ep.ROOT, 'show', 'b7bc65f5b9be07e2224278f9e1dea28f5aad3777:security/vulnerability-exceptions.json')
+        prior = json.loads(legacy)
+        cutoff = date(2026, 12, 15)
+        self.assertEqual(len(sc.validate_exceptions(prior, ep.ROOT, date(2026, 12, 14))), 64)
+        with self.assertRaisesRegex(ValueError, 'Expired/invalid exception lifetime'):
+            sc.validate_exceptions(prior, ep.ROOT, cutoff)
+        current = json.loads((ep.ROOT/'security/vulnerability-exceptions.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(sc.validate_exceptions(current, ep.ROOT, cutoff)), 32)
 
     def test_actual_inputs_remain_isolated_and_read_only(self):
         guard = h.check_references(ep.ROOT, ep.image_references(ep.ROOT))

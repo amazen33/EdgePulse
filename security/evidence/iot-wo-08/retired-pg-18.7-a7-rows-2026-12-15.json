@@ -1,0 +1,628 @@
+{
+  "authority": "IOT-WO-08 item 4; owner decision 2026-12-12 to let A-7 expire without renewal and prepare removal only",
+  "recordedOn": "2026-12-12",
+  "effectiveAtOrAfter": "2026-12-15T00:00:00Z",
+  "expires": "2026-12-14",
+  "baseCommit": "b7bc65f5b9be07e2224278f9e1dea28f5aad3777",
+  "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+  "originalLedgerSHA256": "1fc87093458b3071d033ac8ed9e12dc5db7f350c0000993e8730f9e77e3b2691",
+  "proposal": {
+    "path": "security/vulnerability-exception-proposals/iot-wo-08-pg-18.7-bridge-2026-11-23.json",
+    "sha256": "1948cb7a33e2584c35f9d51a5e8cc38fa4b05885a85ea33580295e86a88b2af4"
+  },
+  "counts": {
+    "before": 64,
+    "after": 32
+  },
+  "disposition": "The target is still pinned. Expiry removes the exceptions. The findings remain subject to the existing gate. Deployment remains blocked.",
+  "removedExceptions": [
+    {
+      "blockSHA256": "22ba7a3aea5bf230a0631620092b37047162901128d07c33010c4ecea732b2e2",
+      "row": {
+        "vulnerability": "CVE-2026-19499",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libc-bin",
+        "version": "2.41-12+deb13u4",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-19499 (glibc) in 2.41-12+deb13u5, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-10-20 (2026-11-23 scan, PR #72); it blocks from 2026-11-03 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "1c870e4e661c9899ebd3e07934b0e4aaa9f854e00ee827965fe825f0c624b92d",
+      "row": {
+        "vulnerability": "CVE-2026-19499",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libc-l10n",
+        "version": "2.41-12+deb13u4",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-19499 (glibc) in 2.41-12+deb13u5, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-10-20 (2026-11-23 scan, PR #72); it blocks from 2026-11-03 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "23dec6a7e7f888d36d54b1eee3007512f0687de4db5a5d338419cd30bc3bfb36",
+      "row": {
+        "vulnerability": "CVE-2026-19499",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libc6",
+        "version": "2.41-12+deb13u4",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-19499 (glibc) in 2.41-12+deb13u5, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-10-20 (2026-11-23 scan, PR #72); it blocks from 2026-11-03 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "a551127e8920c0aa5f7eab020e156f4c04c3b50d36e660d2f6743cde87b45df7",
+      "row": {
+        "vulnerability": "CVE-2026-19499",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "locales",
+        "version": "2.41-12+deb13u4",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-19499 (glibc) in 2.41-12+deb13u5, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-10-20 (2026-11-23 scan, PR #72); it blocks from 2026-11-03 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "09304f8f968a98a077de80a71a1c2c5dde4faa0e7882b4a15bf23696f14d1a8c",
+      "row": {
+        "vulnerability": "CVE-2026-5435",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libc-bin",
+        "version": "2.41-12+deb13u4",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-5435 (glibc) in 2.41-12+deb13u5, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-10-20 (2026-11-23 scan, PR #72); it blocks from 2026-11-03 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "bfa58105dc1dc192ca171000d4b62c3d38c4a205f10fa549a41e33cfbff9639d",
+      "row": {
+        "vulnerability": "CVE-2026-5435",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libc-l10n",
+        "version": "2.41-12+deb13u4",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-5435 (glibc) in 2.41-12+deb13u5, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-10-20 (2026-11-23 scan, PR #72); it blocks from 2026-11-03 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "ed6307f0d7b1fede2f1f8902fc38fadc1225fe9e6118dd1efcea1c40c0f3c78c",
+      "row": {
+        "vulnerability": "CVE-2026-5435",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libc6",
+        "version": "2.41-12+deb13u4",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-5435 (glibc) in 2.41-12+deb13u5, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-10-20 (2026-11-23 scan, PR #72); it blocks from 2026-11-03 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "99ebf464f0b7d330a6ce692d187c649355d792f2d5ed48131283ae62b68f0135",
+      "row": {
+        "vulnerability": "CVE-2026-5435",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "locales",
+        "version": "2.41-12+deb13u4",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-5435 (glibc) in 2.41-12+deb13u5, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-10-20 (2026-11-23 scan, PR #72); it blocks from 2026-11-03 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "34dd67962289ff862f372df4ffd6d005207be82cda246ef9ad7b6082c9e67f1a",
+      "row": {
+        "vulnerability": "CVE-2026-112314",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112314 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-11 (2026-11-23 scan, PR #72); it blocks from 2026-11-25 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "032e41d81054028b71c7477487f444282a4f613e6d7eb7c878da955a866b6e41",
+      "row": {
+        "vulnerability": "CVE-2026-112314",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112314 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-11 (2026-11-23 scan, PR #72); it blocks from 2026-11-25 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "95a237864116343ee4db6518ca5e4c38b1d608eeab3a5689288f809ee8fee21a",
+      "row": {
+        "vulnerability": "CVE-2026-112314",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112314 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-11 (2026-11-23 scan, PR #72); it blocks from 2026-11-25 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "95def025e42e26e60bf93c4e2d1f8056f3601413006401b044e54caef32c89eb",
+      "row": {
+        "vulnerability": "CVE-2026-112314",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112314 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-11 (2026-11-23 scan, PR #72); it blocks from 2026-11-25 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "a844de216c606e3f415d2b0a6c8fb272ef509eaa87e986e6fba1090173e35d47",
+      "row": {
+        "vulnerability": "CVE-2026-112320",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112320 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-11 (2026-11-23 scan, PR #72); it blocks from 2026-11-25 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "d24d37934f506aeddbc5c58531e9049e54801c8a8be3ad68a038fc7b2995a1df",
+      "row": {
+        "vulnerability": "CVE-2026-112320",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112320 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-11 (2026-11-23 scan, PR #72); it blocks from 2026-11-25 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "1fdbbcf986e401598ba6d0d10581996f9ff740d5d3b99dc983046ef5d02a013d",
+      "row": {
+        "vulnerability": "CVE-2026-112320",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112320 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-11 (2026-11-23 scan, PR #72); it blocks from 2026-11-25 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "dbce46d047fbc57053bd0ff11b06ac22cee539bf27f5aa440cea436ae5a4b85d",
+      "row": {
+        "vulnerability": "CVE-2026-112320",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112320 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-11 (2026-11-23 scan, PR #72); it blocks from 2026-11-25 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "b7594cf28973ace638580391b363612c57dd70eaef243ae2b27caa205a281555",
+      "row": {
+        "vulnerability": "CVE-2026-112321",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112321 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "5a0a538425b0797c23b1c4886248d8f6dfb1a63aad56e3b149a8739a38adfa8e",
+      "row": {
+        "vulnerability": "CVE-2026-112321",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112321 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "afa7d003575eacbc6ce20793607e81041e545fb108e28c2d6aa73e891af2f1e8",
+      "row": {
+        "vulnerability": "CVE-2026-112321",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112321 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "c7956b249b8ddee53f545736db861f66ecda723c17717fd166fee03be8499802",
+      "row": {
+        "vulnerability": "CVE-2026-112321",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112321 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "2b6b087a41f151dcc82da8524f1beec201f73b25ec002d7269eabb7edd642e3f",
+      "row": {
+        "vulnerability": "CVE-2026-112322",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112322 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "456ea39db3584d517d594c9d78404460853913ccd189bcdd8d95e8f29a8eeb77",
+      "row": {
+        "vulnerability": "CVE-2026-112322",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112322 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "59ff9e7af66f2f92ff7846c192b00ac57b4d8ce68e4ef2d7ed27d0155b790e1a",
+      "row": {
+        "vulnerability": "CVE-2026-112322",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112322 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "aa5110e4cd95eb1a3e9e7249753cabcf10d2f6cda35dabe5c724692f07e9b737",
+      "row": {
+        "vulnerability": "CVE-2026-112322",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112322 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "d01196459931bdfcad1f5275655bd2e7098ab8b05e804b84567e4963082747fb",
+      "row": {
+        "vulnerability": "CVE-2026-112323",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112323 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "e5e186366d7c8ddfc8110e0429ca30cd565ea3882c1afe860d5cb5b2c6f00327",
+      "row": {
+        "vulnerability": "CVE-2026-112323",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112323 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "a2cfbb52041b2a10795b968ffbc8cb47ab24c7359db64cc73dc9db68c4585109",
+      "row": {
+        "vulnerability": "CVE-2026-112323",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112323 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "e33c0c245fec5241ff4da8b94cadbe081d31094fa1ddcb56339752ebf820d9de",
+      "row": {
+        "vulnerability": "CVE-2026-112323",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-112323 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "a701be733c1d0baaadd10dc1248af83cbacbed84e0131c8cf0af104ff91c7445",
+      "row": {
+        "vulnerability": "CVE-2026-119079",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libgssapi-krb5-2",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-119079 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "8ad24ba4cecec13462a5e091b59aa00dd97ecd245f0210975081ef993f72519c",
+      "row": {
+        "vulnerability": "CVE-2026-119079",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libk5crypto3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-119079 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "baa77f031c3a17b56cea06aa180b9b39d17b62c3b16e8139acd3ac818b4fa2e5",
+      "row": {
+        "vulnerability": "CVE-2026-119079",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5-3",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-119079 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    },
+    {
+      "blockSHA256": "3b3403320a349d15a346702ee8f5255f361d13f09cd5160cd3921794514aaa11",
+      "row": {
+        "vulnerability": "CVE-2026-119079",
+        "target": "ghcr.io/cloudnative-pg/postgresql@sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1",
+        "package": "libkrb5support0",
+        "version": "1.21.3-5+deb13u1",
+        "severity": "High",
+        "owner": "amazen33",
+        "workOrder": "IOT-WO-08",
+        "reason": "IOT-WO-08 A-7: Debian fixed CVE-2026-119079 (krb5) in 1.21.3-5+deb13u2, which this CNPG PostgreSQL 18.7 digest (18.7-202611122305-minimal-trixie) does not contain; no CNPG build checked on 2026-11-23 contains it. First seen 2026-11-10 (2026-11-23 scan, PR #72); it blocks from 2026-11-24 under ADR-0049. Not KEV. Reachability: the chart is not deployed; MS3 has not been reached; the kind rehearsal is paused. IOT-WO-08 refreshes to the first qualifying CNPG digest that contains the fix and removes this row. Deploying this image anywhere voids this row. It expires 2026-12-14 and is not extended. This is a proposal, not active approval.",
+        "controls": [
+          "security/evidence/vulnerability-exceptions/pg-18-7-bridge-2026-11-23.md"
+        ],
+        "approvedBy": "amazen33",
+        "createdOn": "2026-11-23",
+        "expires": "2026-12-14"
+      }
+    }
+  ]
+}
