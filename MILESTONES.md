@@ -5,6 +5,11 @@
 **Replaces** four overlapping schemes: M0–M9, PF-A/B/C with C0–C7, Tracks A/B/C, and R1–R6. The mapping is at the end.
 **Rests on:** ADR 0014, ADR 0020 (TB CE core), ADR 0021 (Twinfra and the licence gate) and ADR 0022 (migration-manager).
 
+[ADR 0029](docs/adr/0029-local-edgepulse-development.md) permits scoped
+local development without Twinfra dependencies. The hosted prerequisites
+below apply to the corresponding environment work and receipts. Local
+tests cannot satisfy level R or advance a milestone on their own.
+
 **Rules for every milestone**
 - Each milestone ends with a **receipt** in `docs/acceptance/`, with the tester sign-off by the owner.
 - Evidence levels follow the readiness review: D (design), C (code), T (tests), CI, and R (real environment). A milestone that says **R** needs a run on Twinfra.
@@ -24,7 +29,7 @@
 | **MS0** | Reset | Safety snapshot pushed; PR #29 tested and merged; ADRs 0014 and 0020–0022 in `main`; drafts sorted; own infrastructure frozen; `spec/` archived; this plan in `docs/`; rename to EdgePulse (ADR 0023) | IOT-WO-01, IOT-WO-05 | none | CI green; `main` matches the decisions (C, CI) |
 | **MS1** | Gates and runtime | Licence gate, supply-chain gate and quality gate, all blocking; Java 21; supported Spring line | IOT-WO-02 | MS0 | All gates blocking in CI, with planted-violation tests (CI) |
 | **MS2** | Migration contract v1 | `contracts/migration/v1`: inventory manifest, readiness report, tenant lifecycle, reconciliation and digest specification, run record, envelope `origin`, import-safe chain, synthetic dataset | IOT-WO-03 | MS0; **product names chosen** (the contract namespaces use them) | Contract `v1.0.0-draft` published; schema, lint and digest test vectors pass (CI) |
-| **MS3** | TB CE core on Twinfra (dev) | TB CE 4.3.1.x on `cairo-1` with CNPG PostgreSQL; Keycloak login; API key in OpenBao; upgrade rehearsal from an older TB version; import-path facts; backup and restore; import throughput | IOT-WO-04 | Twinfra WO-31 accepted, WO-08 live, WO-34 merged; MS1 | Receipt with facts b–g (**R**) |
+| **MS3** | TB CE core on Twinfra (dev) | TB CE 4.3.1.x, CNPG PostgreSQL, Keycloak, upgrade, import facts and manual backup/restore under Amendment 2 | [IOT-WO-04](docs/work-orders/IOT-WO-04-tb-ce-core-on-twinfra.md) | Hosted prerequisites below | Facts a–g and owner tester sign-off (**R**) |
 | **MS4** | Identity and tenancy | Token-verification port; TB CE federation to Keycloak; tenant registry on CNPG with RLS; TB tenant ↔ `tenant_id` mapping and **adoption sync**; tenant lifecycle states; run-scoped TB API keys; deny-by-default ABAC; TOTP for administrators | To write (MR-2, MR-5, MR-12; old C3, C4, R1, R2) | MS3 | Cross-tenant negative tests, an IdP swap that is configuration only, and a lifecycle audit trail on Twinfra (**R**) |
 | **MS5** | Event path | Kafka as a Twinfra platform service; TB outbound node → raw topic → ingestion adapter → canonical envelope; outbox and idempotent consumers; OpenTelemetry traces in Twinfra's Jaeger | To write; plus a **Twinfra** Kafka work order | MS4; Twinfra Kafka available | Synthetic telemetry reaches the canonical topic with one effect per event; redelivery causes no second effect; the trace is visible end to end (**R**) |
 | **MS6** | Migration readiness | Import-safe fence, reconciliation API, purge, external references, credential-import procedure, endpoint switch, evidence intake, test kit (MR-3, MR-6 to MR-11, MR-13, MR-14) | To write | MS5; a migration-manager build that runs the kit | **Joint synthetic rehearsal** with migration-manager in **both modes**, W and T, with rollback rehearsed (**R**) |
@@ -64,7 +69,7 @@ Feature epics start after MS5, in business-priority order. They never block MS6�
 
 | IOT-EE milestone | Needs from Twinfra |
 | --- | --- |
-| MS3 | WO-31 accepted, WO-08 (OpenBao), WO-34 |
+| MS3 | Hosted only under IOT-WO-04 Amendment 2. WO-39 merged and applied, owner acceptance of the admission spike and chart location on main. Image and live approvals still apply. |
 | MS4 | WO-11 (console roles and audit) is recommended |
 | MS5 | **Kafka as a platform service** (Twinfra ADR-0014 and ADR-0015, revised) |
 | F3 | WO-22 (SeaweedFS) plus an Object Lock run |
