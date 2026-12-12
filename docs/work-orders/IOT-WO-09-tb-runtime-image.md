@@ -31,6 +31,28 @@ Part A still needs the complete offline file manifest, verified source
 licence admission and signed Debian package lock. Record the exact
 selected snapshot and every dependency before producing a candidate.
 
+### Signed Debian security package index
+
+GnuPG verified the [2026-12-08T17:36:12Z snapshot InRelease](https://snapshot.debian.org/archive/debian-security/20261208T173612Z/dists/trixie-security/InRelease)
+against the [Debian 13 security archive key](https://ftp-master.debian.org/keys.html)
+`5E04A1E3223A19A20706E20F9904613D4CCE68C6`. The signed release is dated
+2026-12-08T17:35:36Z. InRelease SHA-256 is
+`1cd5e336e115293a9c393cd7397cba1a3dbf8910021ee0e14048ac7380f02f6c`.
+The downloaded `main/binary-amd64/Packages.xz` matched the signed SHA-256
+`c459697780ff82fdfaa41f268917e957113fe6683b03e569fa53eadaa61c9466`.
+
+| Binary | Version | `.deb` SHA-256 from the signed index |
+| --- | --- | --- |
+| `libc-bin` | `2.41-12+deb13u6` | `dd40c7d860e114b554160c0c2834b91dd2d8f01d0ed20c7c429621aee15dd3b0` |
+| `libc6` | `2.41-12+deb13u6` | `e9bb3497fa0def62266ef6300d07ce830ef52d52922352723417d3719ef87f0e` |
+| `libssl3t64` | `3.5.10-1~deb13u1` | `0637cf06d62cb22ef7b285b2e9b43a2ad6c27efcd6cc477e4b17115ded573031` |
+| `openssl` | `3.5.10-1~deb13u1` | `e525d011b6f9911b831260b9204e421c0fc1c3bf007b0070d4928ee7f7f4b890` |
+| `openssl-provider-legacy` | `3.5.10-1~deb13u1` | `15c713d20c7a6793d71cd1fc701410d4dd263ca4dd993361387dce1d48bb0bda` |
+
+These five signed index entries support the input cutoff. Part A still
+verifies the downloaded `.deb` bytes, the rest of the dependency closure
+and the source licence and file manifest.
+
 ## Rules for every item
 
 - **Never start TB** (ADR Decision 7). Starting TB voids A-5 and A-8 and violates the A-9 no-start condition. Pulling, scanning, reading layers, building with `COPY`-only TB stages, pushing and attesting are allowed. Running any container from an image or stage that holds TB files is not.
