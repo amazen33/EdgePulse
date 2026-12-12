@@ -9,6 +9,16 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 
 ## [Unreleased]
 
+### Added
+
+- IOT-WO-09 and its ADR (both proposed): an EdgePulse-owned ThingsBoard
+  runtime image that copies TB CE 4.3.1.8's files byte-identical from the
+  pinned upstream digest onto a patched Debian 13 and OpenJDK 25 base, to
+  replace the A-5 bridge rows before they expire on 2026-12-23. The ADR
+  covers the base and JDK, byte identity, build and provenance, gate
+  integration, rollback, what "starting TB" means, and parity tests.
+  Documents only: no image is built and no gate changes.
+
 ### Changed
 
 - Record the local development decision from [#80](https://github.com/amazen33/EdgePulse/pull/80) as ADR 0029 and link the container-free identity checks. Hosted acceptance and runtime holds remain unchanged.
@@ -45,6 +55,8 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 - Sync the main-and-release ruleset file with the live required checks (licence-gate, supply-chain-gate).
 
 ### Security
+
+- Update the proposed IOT-WO-09 runtime image to use byte-identical ThingsBoard CE 4.3.1.9 files, the December Debian security fixes and the revised cool-off dates. Keep deployment blocked pending separate authorization.
 
 - IOT-WO-08 A-8: activate eight owner-approved TB 4.3.1.8 rows for its
   bundled Tomcat 10.1.61 (CVE-2026-116561 and CVE-2026-118028 Critical,
