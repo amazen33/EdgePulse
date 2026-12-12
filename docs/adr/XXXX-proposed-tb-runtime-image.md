@@ -1,7 +1,8 @@
 # ADR XXXX (proposed): The EdgePulse ThingsBoard runtime image
 
-**Status:** Proposed (2026-11-23, revised 2026-12-12). The owner selected ThingsBoard CE 4.3.1.9 for this work. Assign the ADR number at merge. Earlier records that call the proposal ADR 0029 refer to this decision.
+**Status:** Owner-approved on 2026-12-12. Human merge, ADR numbering and work-order issuance are pending. Earlier records referring to the proposed ADR 0029 refer to this decision.
 
+**Owner decision (2026-12-12):** “Approve the revised #73 ADR and 14-day digest cool-off.” The approval refers to the [reviewed text](https://github.com/amazen33/EdgePulse/blob/8c9fce3bb3644d14c778b36cac3aefaf70f1f6a3/docs/adr/XXXX-proposed-tb-runtime-image.md) with SHA-256 `e4fe9432ab24bd4d7d68de231fca4b5eb656491456001cdc64ff098c5dd0b049`. Deployment remains blocked.
 **Author:** Claude (architecture). **Implementer:** Codex ([IOT-WO-09](../work-orders/IOT-WO-09-tb-runtime-image.md)).
 **Applies:** ADR 0014 (Twinfra ADR-0049), ADR 0020 Decision 1, ADR 0021 Decision 3 and Amendment 1, ADR 0028 Decision 3, and Twinfra ADR-0044 Decision 6 and ADR-0054 as ported to EdgePulse.
 **Does not change:** any ADR 0014 or ADR 0028 gate rule, ADR 0020's no-fork rule, the ported scanners, ladder and schemas, or ADR 0014 Decision 4 (signing follows Twinfra).
@@ -128,7 +129,7 @@ It is a **re-based distribution of the same TB build, not a TB build**. EdgePuls
    - package-set parity passes (Decision 2.4);
    - every input meets the cool-off at the lock's date (Decision 2.6);
    - the register records exist (Decision 2.7);
-   - the proposed Part B cutoff is 14 full days after the rebuilt digest's first verified publication, with an attestation binding that digest. Use the later of that cutoff and the applicable input cutoffs. An artifact produced by this proposal has no publication date yet. The owner reviews this rule with this ADR.
+   - promotion requires 14 full days after the rebuilt digest's first verified publication, with an attestation binding that digest. Use the latest of that cutoff and the applicable input cutoffs. Record the actual publication and eligibility timestamps for the exact artifact.
 
    Each check fails closed and has a planted test.
 3. **The upstream digest** stays pinned as the byte source and comparison baseline, in the build lock only. The TB refresh job scans it. The main gate scans what EdgePulse deploys or rehearses, as it does today, so exceptions on the upstream digest no longer match anything once it leaves the chart and kind pins.

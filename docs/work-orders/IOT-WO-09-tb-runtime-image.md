@@ -1,10 +1,10 @@
 # IOT-WO-09: EdgePulse ThingsBoard runtime image (replaces the A-5 bridge)
 
-**Status:** Proposed (2026-11-23, revised 2026-12-12), with the [runtime-image ADR](../adr/XXXX-proposed-tb-runtime-image.md). The owner selected the 4.3.1.9 source. Formal issuance and Part A remain subject to review of the revised decision.
+**Status:** Owner-approved on 2026-12-12. The [runtime-image ADR](../adr/XXXX-proposed-tb-runtime-image.md) records the approval and 14-day digest publication clock. Human merge issues the work order.
 **Author:** Claude · **Implementer:** Codex, as the Enterprise Senior cloud engineer · **Branches:** `codex/iot-wo-09-build` (Part A), `codex/iot-wo-09-swap` (Part B)
 **Decision:** the TB runtime-image ADR (proposed); ADR 0014 / Twinfra ADR-0049; ADR 0020 Decision 1; ADR 0028 Decision 3; Twinfra ADR-0054.
-**Start gate:** the owner accepts the ADR, and PR #70 (the A-5 rows and records) has merged.
-**Deadline:** A-5 and A-8 expire on 2026-12-23. The proposed publication clock puts Part B after that date. Keep deployment blocked and take any expired-row disposition through a separate owner review.
+**Start gate:** The owner approved the revised ADR, and PR #70 has merged. Start Part A under the issued work order with qualified inputs. Keep deployment blocked.
+**Deadline:** A-5 and A-8 expire on 2026-12-23. The approved publication clock puts Part B after that date. Keep deployment blocked and take any expired-row disposition through a separate owner review.
 
 Everything here is a target. No image exists, and no item claims a capability until its PR merges with the evidence named below.
 
@@ -69,7 +69,7 @@ and the source licence and file manifest.
 | 2026-12-18T05:13:18Z | Fixed OpenSSL packages reach 14 days. |
 | 2026-12-22T17:36:12Z | Earliest possible Part A lock with fixed glibc. Actual input eligibility uses the selected base and signed snapshot. |
 | 2026-12-23 | A-5 and A-8 expire. |
-| After publication and 14 full days | Proposed Part B timing. An image published at the earliest input cutoff would reach 14 days on 2027-01-05T17:36:12Z. Actual timing depends on the published digest, final scan and Tomcat disposition. |
+| After publication and 14 full days | Approved Part B timing. An image published at the earliest input cutoff would reach 14 days on 2027-01-05T17:36:12Z. Actual timing depends on the published digest, final scan and Tomcat disposition. |
 
 ## Scope
 
@@ -152,7 +152,7 @@ and the source licence and file manifest.
 
 ## Acceptance (targets)
 
-- **This PR:** the owner accepts the ADR. At merge it is renamed to the next free number, with "(proposed)" dropped and `docs/adr/README.md` updated. Merging it issues this work order.
+- **This PR:** the owner approved the revised ADR on December 12. At merge, assign the next free ADR number and update `docs/adr/README.md`. Merging issues this work order.
 - **Part A:**
   - CI is green: `java-platform-bootstrap`, `naming-gate`, `release-checks`, `licence-gate`, `supply-chain-gate`, `tb-refresh-evidence` and the new runtime-image workflow;
   - every planted test fails as intended;
@@ -188,7 +188,7 @@ Stop and report to the owner, without working around it, if:
 
 ## Owner checkpoints
 
-- **Revised ADR:** human review and issuance of the work order.
+- **Revised ADR:** owner approval recorded. Human merge assigns the ADR number and issues the work order.
 - **Part A:** confirm the qualifying signed snapshot, immutable base and source register record.
 - **Before December 23:** review the A-5 and A-8 expiry disposition if the gate remains blocked.
 - **Part B PR:** the owner reviews the exact artifact, full scan and removal evidence.
