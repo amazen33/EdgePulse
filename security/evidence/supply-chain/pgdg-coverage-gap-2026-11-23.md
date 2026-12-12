@@ -149,8 +149,33 @@ with the Grype DB built on 2026-12-12T06:22:59Z.
   to linux/amd64 `sha256:4f8d030cd461fb13257be5b44cd64dbe0cd84d8984b8cc2b9526b659f0bb7ad7`.
   It contains server and client `18.7-1.pgdg13+5` and libpq
   `19.0-2.pgdg13+1`. The regression fixture covers a separate
-  `postgresql-19` source group for libpq. The report-only scan of that
-  exact candidate remains pending.
+  `postgresql-19` source group for libpq. See the exact-digest result below.
 
 Both current probe runs reported the 60 existing image gate blockers.
 Their coverage output does not participate in the gate result.
+
+### December 7 exact-digest candidate
+
+The [isolated hosted Linux run](https://github.com/amazen33/EdgePulse/actions/runs/49004419357)
+used the pinned Syft and Grype binaries and one valid Grype DB built at
+`2026-12-12T06:22:59Z`. Syft's manifest matched the publisher's
+linux/amd64 digest above. The downloaded
+[artifact](https://github.com/amazen33/EdgePulse/actions/runs/49004419357/artifacts/16629389231)
+matched `sha256:2fd6ec05ce94f0979ea05e0bc290bda981d6f17e95f80e559f2af45ccd3bfad8`. The Syft SBOM SHA-256 is
+`79bc684162dfb7f617c20f8012deb8629d9c9d881ae4476bd8445a2e986421ae`, and the probe JSON SHA-256 is
+`63f4f37de22f9281e6aa554352dfac32fe88cca1dea151f935fcf56979c8a7ff`.
+
+| Group bound to the Syft SBOM | Trixie dpkg matches | Debian 14 route | Upstream CPE route |
+| --- | ---: | ---: | --- |
+| `postgresql-18`, server and client `18.7-1.pgdg13+5` | 0 | 0 | CVE-2017-8806, no fix version returned |
+| `postgresql-19`, `libpq5` `19.0-2.pgdg13+1` | 0 | 0 | CVE-2017-8806, no fix version returned |
+
+None of the 52 previously recorded PostgreSQL 18.6 advisories matched
+either group. The sole CPE match in both groups concerns the historical
+`postgresql-common` scripts. This image carries `postgresql-common` and
+`postgresql-client-common` `297.pgdg13+1`, above the fixed version listed
+by [Debian](https://security-tracker.debian.org/tracker/CVE-2017-8806).
+The raw reports preserve the match. The trixie matcher has zero records
+for the two PGDG source groups, so these results document the coverage
+gap. Assessment remains report-only. The image still carries glibc
+`2.41-12+deb13u5` and deployment remains blocked.
