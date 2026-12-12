@@ -95,6 +95,22 @@ class PgdgCoverage(unittest.TestCase):
         self.assertEqual([v['name'] for v in other], ['postgresql-common'])
         self.assertEqual(pgdg.cpe('18.6'), 'cpe:2.3:a:postgresql:postgresql:18.6:*:*:*:*:*:*:*')
 
+    def test_libpq_newer_source_is_grouped_separately_from_server(self):
+        value = sbom()
+        value['artifacts'] = [
+            artifact('server', 'postgresql-18', '18.7-1.pgdg13+5'),
+            artifact('client', 'postgresql-client-18', '18.7-1.pgdg13+5', 'postgresql-18'),
+            artifact('library', 'libpq5', '19.0-2.pgdg13+1', 'postgresql-19'),
+            artifact('common', 'postgresql-common', '294.pgdg13+2'),
+        ]
+        groups, other = pgdg.packages(value)
+        self.assertEqual(
+            [(group['source'], group['upstream'], group['packages']) for group in groups],
+            [('postgresql-18', '18.7', ['postgresql-18', 'postgresql-client-18']),
+             ('postgresql-19', '19.0', ['libpq5'])],
+        )
+        self.assertEqual([package['name'] for package in other], ['postgresql-common'])
+
     def test_unrecognised_pgdg_packages_are_reported_not_guessed(self):
         value = sbom()
         value['artifacts'] = [artifact('x1', 'postgresql-18-pgvector', '0.8.1-2.pgdg13+1', 'pgvector'),

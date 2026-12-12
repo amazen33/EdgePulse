@@ -258,7 +258,7 @@ The legacy fingerprint (`licence_ladder.fingerprint`) covers every register fiel
 
 ## Amendment 7 (proposed, 2026-11-23): PGDG PostgreSQL coverage
 
-**Status:** Proposed, awaiting owner approval. Nothing in it is in force yet. It adds a derived Grype input to Part B and one fail-closed coverage rule, so it changes how the gate passes or fails.
+**Status:** Proposed. On 2026-12-12 the owner authorized continued report-only probing. The proposed use of the derived Grype input for enforcement and the fail-closed coverage rule await a separate decision.
 **Implementer:** Codex, after approval, on branch `codex/iot-wo-02-pgdg-coverage`.
 **Why:** the [coverage evidence](../../security/evidence/supply-chain/pgdg-coverage-gap-2026-11-23.md) shows that the pinned Grype checks the CNPG image's PGDG packages (`postgresql-18`, `postgresql-client-18`, `libpq5` at `18.6-1.pgdg13+2`) only against Debian trixie, which ships PostgreSQL 17. So no PostgreSQL server or libpq CVE reaches the gate. PostgreSQL 18.7 fixes 52 of them: 38 High by the CNA's CVSS, no Critical, and none in KEV 2026.11.20.
 

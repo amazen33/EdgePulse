@@ -118,3 +118,39 @@ the Debian OS packages and records this gap as uncovered.
 - **If the refresh misses 2026-12-07,** the owner decides. Either an
   evidenced exception proposal is made once Amendment 7 emits the findings,
   or the image stays blocked. This record proposes no exception.
+
+## Report-only follow-up, 2026-12-12
+
+The owner directed: “continue #71 in report-only mode.” Gate enforcement
+and the first-seen anchor await a separate decision.
+
+The [PR probe](https://github.com/amazen33/EdgePulse/actions/runs/48994530755)
+and [push probe](https://github.com/amazen33/EdgePulse/actions/runs/48994528031)
+evaluated the current CNPG index
+`sha256:b98ae0b74a12f20ccff32219be0e33fdd35c7e2e8e73c8bff9173f1128e167d1`.
+Both produced probe JSON SHA-256
+`ab8675b19838a240a8f073bd37663b85f372a6fcfe06cea400d0f102d7753119`
+with the Grype DB built on 2026-12-12T06:22:59Z.
+
+- The trixie dpkg matcher produced zero matches for the 18.7 server,
+  client and libpq packages. The subset evaluated against the Debian 14
+  namespace had zero matches. The earlier
+  [18.6 control](https://github.com/amazen33/EdgePulse/actions/runs/45718525481)
+  found all 52 advisories with available fixes.
+- The 18.7 CPE route returned CVE-2017-8806. The
+  [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2017-8806)
+  identifies the affected product as the historical `postgresql-common`
+  scripts. The current SBOM has `postgresql-common` and
+  `postgresql-client-common` `294.pgdg13+2`, above Debian's fixed
+  trixie version `278+deb13u1`. The raw CPE hit stays in the report.
+  Coverage for the other `postgresql-common` advisories remains open.
+- The verified December 7 [candidate SBOM](https://github.com/cloudnative-pg/postgres-containers/pkgs/container/postgresql)
+  binds index `sha256:549fb90bb0f5ec531b2e26fb3181f94f616e57d3e9661437522f0532860672c9`
+  to linux/amd64 `sha256:4f8d030cd461fb13257be5b44cd64dbe0cd84d8984b8cc2b9526b659f0bb7ad7`.
+  It contains server and client `18.7-1.pgdg13+5` and libpq
+  `19.0-2.pgdg13+1`. The regression fixture covers a separate
+  `postgresql-19` source group for libpq. The report-only scan of that
+  exact candidate remains pending.
+
+Both current probe runs reported the 60 existing image gate blockers.
+Their coverage output does not participate in the gate result.
