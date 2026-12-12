@@ -1,6 +1,6 @@
 # IOT-WO-08 PostgreSQL expiry disposition
 
-Owner review prepared on 2026-12-12. Keep PostgreSQL and ThingsBoard stopped.
+Owner decision recorded on 2026-12-12. Keep PostgreSQL and ThingsBoard stopped.
 
 ## Evidence on main
 
@@ -41,19 +41,14 @@ Fourteen days end **2026-12-21 08:24:24 UTC / 10:24:24 Cairo**. The
 first appeared December 8 at 17:36:12 UTC. No verified fully fixed digest
 can clear its publication cool-off by the A-7 expiry.
 
-## Owner review before expiry
+## Owner decision and removal timing
 
-- Keep deployment and promotion blocked. Allow A-7 to expire on its recorded
-  date. A-7 renewal would require a separate, explicitly approved decision.
-- Review a removal-only cleanup for the 32 now-expired rows if a replacement
-  has yet to qualify. Preserve the exact removed blocks and hashes,
-  retain the immutable A-7 proposal and leave the TB rows intact. The
-  pinned PostgreSQL image would still fail on blocking findings.
+- The owner directed: “Let A-7 expire without renewal, prepare the removal-only PR”. Keep deployment and promotion blocked.
+- Keep the removal-only PR in draft through 2026-12-14 UTC. Apply the removal at or after 2026-12-15 00:00 UTC / 02:00 Cairo. The [archive](../../security/evidence/iot-wo-08/retired-pg-18.7-a7-rows-2026-12-15.json) records the approved 32 rows and their block hashes. The PostgreSQL image remains pinned and subject to the strict gate.
 - Qualify a replacement only after its own 14-day publication window,
   full comparison and licence review. Verify `postgresql-18` and `libpq5`
   separately using the report-only evidence in [#71](https://github.com/amazen33/EdgePulse/pull/71).
   The December 7 image carries PostgreSQL `18.7-1.pgdg13+5` and libpq
   `19.0-2.pgdg13+1`. Reconcile their advisory coverage on the selected digest.
 
-This proposal records the disposition for review. It makes no change to
-the pins, guard, gate or register.
+At expiry the proposed ledger drops from 64 to 32 rows. The retained rows preserve their bytes and order.

@@ -46,7 +46,7 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 
 ### Security
 
-- Prepare the IOT-WO-08 PostgreSQL A-7 expiry disposition and record the evidence required for a replacement. Deployment stays blocked.
+- Remove the 32 PostgreSQL A-7 rows after their December 14 UTC expiry. Archive the removed rows and hashes. The pinned image remains subject to the strict gate and deployment stays blocked.
 
 - IOT-WO-08 A-8: activate eight owner-approved TB 4.3.1.8 rows for its
   bundled Tomcat 10.1.61 (CVE-2026-116561 and CVE-2026-118028 Critical,
