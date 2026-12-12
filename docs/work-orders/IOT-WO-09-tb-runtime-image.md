@@ -1,36 +1,53 @@
 # IOT-WO-09: EdgePulse ThingsBoard runtime image (replaces the A-5 bridge)
 
-**Status:** Proposed (architect, 2026-11-23), for owner approval with [ADR `XXXX-proposed-tb-runtime-image.md`](../adr/XXXX-proposed-tb-runtime-image.md). It is issued, under IOT-WO-08 A-5 condition 3, in the week of 2026-11-23.
+**Status:** Proposed (2026-11-23, revised 2026-12-12), with the [runtime-image ADR](../adr/XXXX-proposed-tb-runtime-image.md). The owner selected the 4.3.1.9 source. Formal issuance and Part A remain subject to review of the revised decision.
 **Author:** Claude · **Implementer:** Codex, as the Enterprise Senior cloud engineer · **Branches:** `codex/iot-wo-09-build` (Part A), `codex/iot-wo-09-swap` (Part B)
 **Decision:** the TB runtime-image ADR (proposed); ADR 0014 / Twinfra ADR-0049; ADR 0020 Decision 1; ADR 0028 Decision 3; Twinfra ADR-0054.
 **Start gate:** the owner accepts the ADR, and PR #70 (the A-5 rows and records) has merged.
-**Target date:** a static replacement validated and the 24 A-5 rows removed **before 2026-12-23**, when they expire.
+**Deadline:** A-5 and A-8 expire on 2026-12-23. The proposed publication clock puts Part B after that date. Keep deployment blocked and take any expired-row disposition through a separate owner review.
 
 Everything here is a target. No image exists, and no item claims a capability until its PR merges with the evidence named below.
 
 ## Why
 
-The 2026-11-23 scan shows 24 fixable findings (4 Critical, 20 High, none KEV) on `docker.io/thingsboard/tb-node@sha256:5e2c180f3c48a9f4efd3e19d2f03c41b510ff1a935f25083657e0cf046a94872` (TB CE 4.3.1.8). All of them are in Debian packages (OpenJDK 25, glibc, zlib and apt), and Debian 13 has published every fix. No upstream 4.3.1.x image carries them, and 4.4.0 and later are BUSL-1.1. The owner bridged the findings with A-5 until 2026-12-23 and required this work order and its ADR this week. The ADR's route: TB's files, byte-identical, on a patched Debian 13 and OpenJDK 25 base. TB itself is not forked or rebuilt.
+Use the exact 4.3.1.9 release digest named in the ADR as the byte source. The December 12 candidate scan still has OpenSSL, glibc and bundled Tomcat findings. This work remediates the Debian packages and preserves the upstream TB files. The owner selected this scope on December 12.
+
+## Source preflight, 2026-12-12
+
+The Docker Hub index and linux/amd64 manifest and configuration bytes
+matched their SHA-256 digests. The source release cleared its 14-day
+window on 2026-12-08 at 18:34:29 UTC. The
+[December 12 Syft artifact](https://github.com/amazen33/EdgePulse/actions/runs/46156037331/attempts/3)
+records the same linux/amd64 manifest. Its downloaded ZIP SHA-256 was
+`a18c0f7007ea97c57f7aea935ae5877d16c899fb674dec425e8bea8f234d74d0`.
+
+| Installed packages | Source version | Rebuild floor |
+| --- | --- | --- |
+| `openssl`, `libssl3t64`, `openssl-provider-legacy` | `3.5.9-1~deb13u1` | `3.5.10-1~deb13u1` |
+| `libc-bin`, `libc6` | `2.41-12+deb13u5` | `2.41-12+deb13u6` |
+| Embedded Tomcat | `10.1.61` | Preserve upstream bytes. The eight Tomcat findings need a separate disposition. |
+
+Part A still needs the complete offline file manifest, verified source
+licence admission and signed Debian package lock. Record the exact
+selected snapshot and every dependency before producing a candidate.
 
 ## Rules for every item
 
-- **Never start TB** (ADR Decision 7). Starting TB voids all 24 A-5 rows. Pulling, scanning, reading layers, building with `COPY`-only TB stages, pushing and attesting are allowed. Running any container from an image or stage that holds TB files is not.
+- **Never start TB** (ADR Decision 7). Starting TB voids A-5 and A-8 and violates the A-9 no-start condition. Pulling, scanning, reading layers, building with `COPY`-only TB stages, pushing and attesting are allowed. Running any container from an image or stage that holds TB files is not.
 - Never change a TB byte. If TB file parity fails, stop. Never "fix" a difference by editing TB files.
 - No TB 4.4.0+ and no BUSL-1.1 component, in any form.
 - The ported scanners, ladder, schemas and ADR 0014 and ADR 0028 rules stay unchanged. New checks are EdgePulse wiring, marked with the ADR.
 - No `deploy/` or `.vscode/` path is committed. No force-push. Every PR lists its before and after exception and finding counts.
 
-## Planning dates (targets)
+## Planning dates
 
-| Date | Step |
+| Date (UTC) | Step |
 | --- | --- |
-| Week of 2026-11-23 | Owner accepts the ADR and this work order; Part A starts |
-| 2026-11-28T14:41:01Z | The glibc fix (`2.41-12+deb13u5`) is eligible, if Part A finds it in the `trixie` suite (not only in proposed-updates) |
-| 2026-12-03T11:09:23Z | The OpenJDK fix (`25.0.5.1+2-1~deb13u1`) is eligible. This is the earliest moment the Part A lock can be final |
-| By 2026-12-08 | Part A merged; the runtime image built on `main` and attested |
-| By 2026-12-12 | Part B PR open, with green P1–P9 |
-| 2026-12-16 | Last comfortable merge date for Part B |
-| 2026-12-23 | The A-5 rows expire. If Part B hasn't merged, the gate blocks on TB from 2026-12-24. Renewal is not presumed, and the owner decides |
+| 2026-12-12 | Candidate source and Debian base manifest hashes verified. Final source admission, signed package lock and offline TB file manifest await Part A. |
+| 2026-12-18T05:13:18Z | Fixed OpenSSL packages reach 14 days. |
+| 2026-12-22T17:36:12Z | Earliest possible Part A lock with fixed glibc. Actual input eligibility uses the selected base and signed snapshot. |
+| 2026-12-23 | A-5 and A-8 expire. |
+| After publication and 14 full days | Proposed Part B timing. An image published at the earliest input cutoff would reach 14 days on 2027-01-05T17:36:12Z. Actual timing depends on the published digest, final scan and Tomcat disposition. |
 
 ## Scope
 
@@ -38,9 +55,9 @@ The 2026-11-23 scan shows 24 fixable findings (4 Critical, 20 High, none KEV) on
 
 1. **Preflight.** Report each result, and stop if a check fails.
    - The upstream digest resolves on Docker Hub. Record its configuration, its dpkg package list with versions, and its TB file set (ADR Decision 3.1), read offline from its layers.
-   - Docker Hub's `thingsboard/tb-node` 4.3.1 tags still end at 4.3.1.8. If a newer 4.3.1.x patch has appeared, report it. The owner chooses between promoting it under IOT-WO-08 and continuing here.
-   - Every fixed version in the A-5 table is in the `trixie` or `trixie-security` suite indices at the chosen `T`, not only in the archive pool. Record each package's first-seen time and suite.
-   - Verify the base candidate by digest (`debian:trixie-20261104-slim`, index `sha256:a72b4433…`, observed 2026-11-23), or the newest `trixie-slim` serial that is at least 14 days old when Part A opens.
+   - Recheck the selected 4.3.1.9 digest against the ADR and #75. Its manifest binds config `sha256:de65d21584214ec57125ee3c4367442cba4e6af4c6d62578e395afef4b3e5446` with user `thingsboard` and command `start-tb-node.sh`. Verify the full file set, register and any newer upstream patch before the build.
+   - Every fixed version in the ADR package table is in the `trixie` or `trixie-security` suite indices at the chosen `T`, not only in the archive pool. Record each package's first-seen time and suite.
+   - Recheck the eligible `trixie-slim` serial recorded in the ADR and select the base at the lock date.
    - For information only: report whether ThingsBoard's `thingsboard/openjdk25:trixie-slim` has a newer digest with the fixes.
 2. **Build definition** under `images/edgepulse-tb-node/`:
    - `lock.json`, holding:
@@ -88,10 +105,10 @@ The 2026-11-23 scan shows 24 fixable findings (4 Critical, 20 High, none KEV) on
 8. **Documents:**
    - `CLAUDE.md` and `AGENTS.md` (kept identical) add `images/` to the repository layout;
    - `security/README.md` describes the runtime-image checks;
-   - `tb-extensions/manifest.yaml` corrects `pinned_at` to 4.3.1.8 and records the runtime image as the distribution of the pinned version, with the customisation lists left empty;
+   - `tb-extensions/manifest.yaml` corrects `pinned_at` to 4.3.1.9 and records the runtime image as the distribution of the pinned version, with the customisation lists left empty;
    - a `CHANGELOG.md` entry.
 
-### Part B: the swap and the A-5 row removal
+### Part B: the swap and exception disposition
 
 9. **Evidence on the built digest.** The digest built on `main`:
    - passes P1–P9 (ADR Decision 8);
@@ -102,10 +119,10 @@ The 2026-11-23 scan shows 24 fixable findings (4 Critical, 20 High, none KEV) on
     - replace the upstream reference in `charts/edgepulse-thingsboard/values.yaml` and `dev/kind/pins.json` with the runtime digest;
     - the upstream digest stays only in the build lock;
     - add the runtime image's register record (class `allowed`, `Apache-2.0`, all six criteria verified, never `legacy-pending`), and move the TB record's `locations` to the lock.
-11. **A-5 row removal**, in the same PR:
+11. **A-5 and A-8 disposition**, in the same PR:
     - first confirm, for each of the 24 rows, that its package and advisory identity is absent from the runtime image's scan and that the row matches no scanned input;
     - then remove exactly those 24 rows, removal-only, keeping their exact blocks and block hashes in `security/evidence/iot-wo-09/retired-a5-tb-rows-<date>.json`;
-    - the A-5 proposal file stays immutable;
+    - the A-5 and A-8 proposal files stay immutable. Archive historical rows and hashes. Review any A-8 rows separately once their digest leaves all scanned inputs. A-9 pertains to the upstream source digest only;
     - the harness regression test allows exactly these removals and keeps its pin on the proposal hash.
 
     If any identity is still present in the runtime image, don't remove that row silently. Stop and report. The owner decides between a new runtime-digest row with fresh evidence and waiting for a fixed input.
@@ -125,7 +142,7 @@ The 2026-11-23 scan shows 24 fixable findings (4 Critical, 20 High, none KEV) on
   - P1–P9 pass on the attested digest, and the gate is green with **no TB exception on the runtime digest** (any new row needs a separate owner approval);
   - the 24 A-5 rows are removed with their evidence;
   - the register records are verified;
-  - it merges before 2026-12-23.
+  - the reviewed swap satisfies both cool-off checks and the exact-digest Tomcat disposition.
 - **Every PR** states that TB was not started, and lists its exception and finding counts before and after.
 - **Not acceptance:** runtime parity, deployment or any milestone. Part B is a **static replacement**.
 
@@ -149,10 +166,10 @@ Stop and report to the owner, without working around it, if:
 
 ## Owner checkpoints
 
-- **This week:** accept or amend the ADR and this work order. Confirm the private GHCR package (recommended) or ask for an alternative.
-- **2026-12-03:** Codex confirms the final `T` and base digest, now that the OpenJDK fix is eligible.
-- **Part B PR:** approve the swap and the 24-row removal. The architect reviews the evidence first (the two-party rule).
-- **2026-12-16:** if Part B isn't ready, decide before the A-5 rows expire on 2026-12-23.
+- **Revised ADR:** human review and issuance of the work order.
+- **Part A:** confirm the qualifying signed snapshot, immutable base and source register record.
+- **Before December 23:** review the A-5 and A-8 expiry disposition if the gate remains blocked.
+- **Part B PR:** the owner reviews the exact artifact, full scan and removal evidence.
 
 ## Non-goals
 

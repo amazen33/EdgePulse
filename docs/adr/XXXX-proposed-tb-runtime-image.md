@@ -1,6 +1,7 @@
 # ADR XXXX (proposed): The EdgePulse ThingsBoard runtime image
 
-**Status:** Proposed (architect, 2026-11-23), for owner decision. The number is assigned at merge (`docs/adr/README.md`; the next free number is 0029 today). Earlier exception records call this record "ADR 0029". If another ADR merges first, those references mean this record.
+**Status:** Proposed (2026-11-23, revised 2026-12-12). The owner selected ThingsBoard CE 4.3.1.9 for this work. Assign the ADR number at merge. Earlier records that call the proposal ADR 0029 refer to this decision.
+
 **Author:** Claude (architecture). **Implementer:** Codex ([IOT-WO-09](../work-orders/IOT-WO-09-tb-runtime-image.md)).
 **Applies:** ADR 0014 (Twinfra ADR-0049), ADR 0020 Decision 1, ADR 0021 Decision 3 and Amendment 1, ADR 0028 Decision 3, and Twinfra ADR-0044 Decision 6 and ADR-0054 as ported to EdgePulse.
 **Does not change:** any ADR 0014 or ADR 0028 gate rule, ADR 0020's no-fork rule, the ported scanners, ladder and schemas, or ADR 0014 Decision 4 (signing follows Twinfra).
@@ -22,21 +23,21 @@ It is referenced from `charts/edgepulse-thingsboard/values.yaml` and `dev/kind/p
 - `start-tb-node.sh` goes to `/usr/bin`, `logback.xml` to `/usr/share/thingsboard/conf`;
 - `USER thingsboard`, `CMD ["start-tb-node.sh"]`.
 
-**The findings.** The 2026-11-23 scan (PR #70, run 45132416685) shows 24 fixable findings on that digest, 4 Critical and 20 High, none KEV
-(`security/evidence/vulnerability-exceptions/tb-renewal-2026-11-23.md`, added by PR #70). All of them are in Debian packages: OpenJDK 25, glibc, zlib and apt. None is in TB's own files. Debian 13 has published every fix; the upstream image has not picked them up. Docker Hub's `thingsboard/tb-node` 4.3.1 tags end at 4.3.1.8, and TB 4.4.0 and later are BUSL-1.1, which the ladder never allows.
+**The findings.** The December 11 [main scan](https://github.com/amazen33/EdgePulse/actions/runs/48848218480) found 29 blocking rows on 4.3.1.8: 27 OpenSSL and two glibc. The December 12 [4.3.1.9 scan](https://github.com/amazen33/EdgePulse/actions/runs/46156037331/attempts/3) records 27 fixable High OpenSSL, four fixable High glibc, and eight fixable Tomcat findings (two Critical and six High). Byte identity preserves Tomcat 10.1.61. The [upstream 10.1.62 change](https://github.com/thingsboard/thingsboard/commit/7f840ad85d25439d9ef76f74f37438fa8467b967) is source evidence and needs a separately qualified release digest.
 
-Debian archive dates, read from `snapshot.debian.org` on 2026-11-23 (the amd64 binary's first appearance in the archive):
+First appearance of the fixed Debian binary packages in the archive. Part A verifies the signed suite index at the selected snapshot.
 
 | Source package | Fixed version | First seen | 14-day cool-off ends |
 | --- | --- | --- | --- |
 | `openjdk-25` | `25.0.5.1+2-1~deb13u1` | 2026-11-19T11:09:23Z (`debian-security`) | 2026-12-03T11:09:23Z |
-| `glibc` | `2.41-12+deb13u5` | 2026-11-14T14:41:01Z (`debian` pool; suite membership to be checked) | 2026-11-28T14:41:01Z |
+| [glibc](https://snapshot.debian.org/package/glibc/2.41-12%2Bdeb13u6/) | `2.41-12+deb13u6` | 2026-12-08T17:36:12Z (`debian-security`) | 2026-12-22T17:36:12Z |
+| [OpenSSL](https://snapshot.debian.org/package/openssl/3.5.10-1~deb13u1/) | `3.5.10-1~deb13u1` | 2026-12-04T05:13:18Z (`debian-security`) | 2026-12-18T05:13:18Z |
 | `zlib` | `1:1.3.dfsg+really1.3.1-1+deb13u1` | 2026-11-07T07:53:04Z (`debian-security`) | 2026-11-21T07:53:04Z |
 | `apt` | `3.0.4` | 2026-11-04T12:03:37Z (`debian-security`) | 2026-11-18T12:03:37Z |
 
-The newest Debian 13 slim base on Docker Hub, observed the same day, is `debian:trixie-20261104-slim`, pushed 2026-11-05T08:28:00Z, index digest `sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2`. It is a candidate, not yet verified by digest.
+The eligible [Debian base candidate](https://hub.docker.com/v2/repositories/library/debian/tags/trixie-20261123-slim) was published 2026-11-24T05:28:27Z. The index `sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0` binds the verified linux/amd64 manifest `sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d`. Recheck eligibility and licence at lock selection.
 
-**The bridge.** The owner approved A-5 on 2026-11-23: 24 rows on the upstream digest, expiring 2026-12-23, void if TB starts anywhere, with no extension. Coverage has grown from 8 rows on 2026-11-19 to 24. A-5 condition 3 requires this record and IOT-WO-09 to be issued, and the owner set a replacement-validation target before 2026-12-23.
+**The bridge.** A-5 and A-8 cover 32 rows on the current 4.3.1.8 digest through December 23. A-9 is approved and inactive for the exact upstream 4.3.1.9 digest. The derived image gets a new identity and requires review of every residual finding. The owner must separately approve any new exception.
 
 **The constraint.** ADR 0020 Decision 1 says TB is never forked and never modified in source. IOT-WO-08 says EdgePulse never forks, patches or rebuilds TB. The question is whether TB's unchanged files can run on an EdgePulse-maintained Debian base without breaking that rule, and how that would be proven.
 
@@ -47,7 +48,7 @@ The newest Debian 13 slim base on Docker Hub, observed the same day, is `debian:
 `ghcr.io/amazen33/edgepulse-tb-node`, always referenced by digest. It holds three things:
 - a Debian 13 base (Decision 2);
 - the Debian packages of the upstream image, at fixed versions (Decision 2);
-- ThingsBoard CE 4.3.1.8's files, copied unchanged from the upstream digest (Decision 3).
+- ThingsBoard CE 4.3.1.9 files from [the selected upstream release](https://github.com/amazen33/EdgePulse/pull/75), copied unchanged (Decision 3). The verified index is `sha256:3795fa72d86f8cf7908f532a742447fb18a2cbb7a69d9438f87f2a0ef233c4fc`. The linux/amd64 manifest is `sha256:73c83bf8e30f37c5fbe5b84a3427c262f2790326ff4324b71b67a89911ad07af`. The later upstream release timestamp is 2026-11-24T18:34:29Z, giving a cutoff of 2026-12-08T18:34:29Z.
 
 It is a **re-based distribution of the same TB build, not a TB build**. EdgePulse compiles no TB source, runs no TB Maven build, and patches, re-packs or edits no TB file, configuration or script. "Rebuild TB" in ADR 0020 and IOT-WO-08 keeps its meaning: producing TB bytes other than upstream's. That stays forbidden. Byte identity (Decision 3) is the evidence that this image does not do it. The image is not a TB customisation, so `tb-extensions/manifest.yaml` keeps its empty customisation lists and only records the runtime image as the distribution of the pinned version.
 
@@ -67,7 +68,7 @@ It is a **re-based distribution of the same TB build, not a TB build**. EdgePuls
    - `T` is at least 14 days earlier, so every package available at `T` is at least 14 days old;
    - ADR-0049's expedite applies unchanged: the owner may waive the cool-off for a fix to a KEV-listed or actively exploited vulnerability, in the PR.
    - Changing either input restarts its clock.
-   - With today's dates, the OpenJDK fix sets the floor: `T` no earlier than 2026-11-19T11:09:23Z, so the lock can't be final before 2026-12-03T11:09:23Z.
+   - The glibc input sets the earliest possible lock date at 2026-12-22T17:36:12Z (19:36:12 Cairo). A later signed snapshot or base publication moves the date. Lock the complete installed glibc and OpenSSL package sets.
 7. **Licence qualification (ADR-0054, ported):**
    - **The Debian base digest** gets its own register record, class `base-os`, with all six criteria verified from primary HTTPS sources (the Debian project's governance, security team and support dates; signed archive; the gate result).
    - **The OpenJDK packages** get an evidence record with all six criteria: the OpenJDK project's governance and update releases, and Debian's security support for them. The register has no Debian-package ecosystem, so this qualification lives in evidence and is cited by the runtime image's record. OpenJDK is `GPL-2.0-only WITH Classpath-exception-2.0`. It is used as an unmodified distribution package, a separate program, which the `base-os` class allows (Twinfra ADR-0044 Decision 6).
@@ -126,7 +127,8 @@ It is a **re-based distribution of the same TB build, not a TB build**. EdgePuls
    - byte identity and configuration parity pass against the lock's TB source digest (Decision 3);
    - package-set parity passes (Decision 2.4);
    - every input meets the cool-off at the lock's date (Decision 2.6);
-   - the register records exist (Decision 2.7).
+   - the register records exist (Decision 2.7);
+   - the proposed Part B cutoff is 14 full days after the rebuilt digest's first verified publication, with an attestation binding that digest. Use the later of that cutoff and the applicable input cutoffs. An artifact produced by this proposal has no publication date yet. The owner reviews this rule with this ADR.
 
    Each check fails closed and has a planted test.
 3. **The upstream digest** stays pinned as the byte source and comparison baseline, in the build lock only. The TB refresh job scans it. The main gate scans what EdgePulse deploys or rehearses, as it does today, so exceptions on the upstream digest no longer match anything once it leaves the chart and kind pins.
@@ -135,7 +137,7 @@ It is a **re-based distribution of the same TB build, not a TB build**. EdgePuls
    - ADR-0049's net-improvement rule holds: no new fixable Critical or High identity, and strictly fewer of them;
    - findings located in the TB file set are identical in both images;
    - there are zero KEV matches;
-   - every A-5 identity (package and advisory) is absent from the candidate.
+   - every A-5 identity and the December 11 OpenSSL and glibc blockers are absent from the runtime digest. Compare the proposed swap with the active 4.3.1.8 pin as well. The unchanged 4.3.1.9 TB payload still requires a strict-gate disposition.
 
    Every later rebuild compares against both the previous runtime digest and the upstream digest.
 6. **Weekly watch.** The ADR-0049 weekly watch (IOT-WO-08 item 1) adds the runtime image's inputs: the newest eligible `trixie-slim` serial and new Debian 13 updates for packages in the lock. A qualifying input leads to a rebuild PR. A fixed High in the runtime image blocks after 14 days like any strict image's, and the rebuild is the way to fix it.
@@ -146,7 +148,7 @@ It is a **re-based distribution of the same TB build, not a TB build**. EdgePuls
 ### 6. Rollback
 
 1. **The swap is one reviewed PR.** It changes two references (chart values and kind pins) and the records. Rolling back means reverting that PR. The upstream digest stays qualified, with its verified register record, so the revert is always technically possible.
-2. **Rollback is not gate-free.** The swap removes the 24 A-5 rows. A rollback brings the upstream findings back without coverage, so the gate blocks unless the owner approves new, evidenced exceptions (IOT-WO-08 item 4: renewal is never presumed). After 2026-12-23 the A-5 rows can't be reused in any case.
+2. **Rollback requires fresh evidence.** A return to 4.3.1.8 restores its findings. The gate requires a new review of the exact digest and any findings. A-5 and A-8 expire on December 23.
 3. **After TB first runs (MS3 or later):** both images hold the same TB version and the same TB bytes, so switching between them needs no database or schema migration, only a values change. This is a target until runtime parity test R7 (Decision 8) proves it.
 4. **Runtime image rollback:** earlier runtime digests stay in GHCR (Decision 4.4), so a bad rebuild reverts to the previous digest the same way.
 
@@ -202,7 +204,7 @@ The gate can't detect a start, so the condition is procedural. Any start is repo
 
 ## Consequences
 
-- If P1 to P9 pass, the 24 OS and JDK findings are cleared by a rebuild instead of exceptions, and future base findings follow the same route. This is a target until the comparison proves it.
+- The rebuild addresses Debian OS and JDK findings. P1 to P9 must prove the package and finding changes. The unchanged 4.3.1.9 application retains its bundled Java findings.
 - EdgePulse owns a build: its inputs, rebuild cadence, reproducibility, provenance and registry. The weekly watch carries that cost, and it is the price of not waiting for upstream.
 - Findings in TB's own files are still upstream's to fix.
 - This is EdgePulse's first published image and first use of provenance attestations, scoped to one image. Twinfra's later signing decision governs both.
