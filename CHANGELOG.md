@@ -11,6 +11,15 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
 
 ### Changed
 
+- Record the [local development week closeout](docs/work-orders/IOT-WO-04-closeout-2026-12-13.md)
+  for 13 December 2026. Rancher Desktop runs Moby with Kubernetes disabled
+  and the Ubuntu integration enabled; the Docker API answered as server
+  `29.9.2`; `docker compose version` reported `v5.7.0` from the unsigned
+  Rancher plugin, so Compose approval stays pending; zero workloads run and
+  28 exited Kubernetes containers are retained. Static gate results are
+  recorded separately, including the supply-chain failure and the skipped
+  kind smoke. No service, image, pin, exception, licence record or
+  milestone state changes.
 - Record the local development decision from [#80](https://github.com/amazen33/EdgePulse/pull/80) as ADR 0029 and link the container-free identity checks. Hosted acceptance and runtime holds remain unchanged.
 - Propose independent local EdgePulse development on Rancher Desktop or Docker, preserving hosted acceptance and the existing startup hold.
 - Validate the [offline Compose plan](dev/local/COMPOSE.md) in CI and record the standalone PostgreSQL candidate assessment. No service or image is enabled.
