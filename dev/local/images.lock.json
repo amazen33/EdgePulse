@@ -1,0 +1,20 @@
+{
+  "platform": "linux/amd64",
+  "selected": {},
+  "candidates": {
+    "thingsboard": {
+      "index": "docker.io/thingsboard/tb-node@sha256:3795fa72d86f8cf7908f532a742447fb18a2cbb7a69d9438f87f2a0ef233c4fc",
+      "manifest": "sha256:73c83bf8e30f37c5fbe5b84a3427c262f2790326ff4324b71b67a89911ad07af",
+      "status": "hold-no-start"
+    },
+    "database": {
+      "status": "standalone-image-required"
+    },
+    "keycloak": {
+      "status": "qualification-required"
+    },
+    "identity": {
+      "status": "application-image-required"
+    }
+  }
+}

@@ -5,6 +5,9 @@ container engine, cluster, external identity provider or Twinfra checkout.
 Use synthetic inputs. Maven needs access to approved build inputs or a
 populated local cache.
 
+See the [offline Compose preflight](COMPOSE.md) for the proposed topology,
+image holds and ownership checks. It cannot launch services.
+
 ## Run the existing Java checks
 
 From the repository root, verify the selected toolchain against the
