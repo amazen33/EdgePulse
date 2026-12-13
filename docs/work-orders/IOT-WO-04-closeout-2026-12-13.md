@@ -21,29 +21,29 @@ installed or reconfigured to produce this record.
 
 | Item | Verified value |
 | --- | --- |
-| Rancher Desktop client | `v1.25.0` (`rdctl version`) |
+| Rancher Desktop client | `v1.25.0` |
 | Container engine | `moby` |
-| Built-in Kubernetes | `kubernetes.enabled = false`; configured version `1.37.3`, not started |
-| Kubernetes ingress | `localhostOnly = false` (unchanged; no k3s process) |
-| Allowed images | Disabled |
+| Built-in Kubernetes | `kubernetes.enabled = false` |
 | WSL integration | `Ubuntu` enabled, `Running` |
 | WSL distributions | `Ubuntu` Running, `rancher-desktop` Running, `rancher-desktop-data` Stopped |
-| Docker server | `29.9.2`, OS `Rancher Desktop WSL Distribution`, driver `overlayfs` |
+| Docker server | `29.9.2`, `linux/amd64` |
 | Docker CLI | `C:\Program Files\Rancher Desktop\resources\resources\win32\bin\docker.exe` |
 | Docker context | `default`, `npipe:////./pipe/docker_engine` |
-| VM resources | 2 GB memory, 2 CPUs, `qemu` |
+| Configured resources | 2 GB memory, 2 CPUs |
 | Smart App Control | Enabled, `VerifiedAndReputablePolicyState = 1` |
 
-The Docker API was reachable from the Windows CLI for this check
-(`docker info` returned server `29.9.2`).
+The closeout recheck used `rdctl list-settings`, `wsl --list --verbose`,
+`docker context inspect`, `docker version`, and `docker ps -a`. It
+confirmed API reachability without invoking Compose. Authenticode reported
+`Valid` for `Rancher Desktop.exe`, `rdctl.exe`, and `docker.exe`, and
+`NotSigned` for `docker-compose.exe`.
 
 ### Containers
 
 | Item | Value |
 | --- | --- |
-| Running containers | 0 |
-| Running EdgePulse containers | 0 |
-| Exited containers | 28, all `k8s_*` residue from the earlier enabled Kubernetes state |
+| Running containers matching EdgePulse, ThingsBoard or PostgreSQL | 0 |
+| Containers with Kubernetes names or labels | 28, all exited |
 
 The 28 exited containers are retained as evidence. They are not part of the
 approved profile and must not be removed without owner authorization.
@@ -51,39 +51,34 @@ approved profile and must not be removed without owner authorization.
 ### Compose
 
 ```text
-Command:  docker compose version
-Shell:    PowerShell, Windows
-Result:   Docker Compose version v5.7.0
+Reported version: Docker Compose v5.7.0
 Plugin:   C:\Program Files\Rancher Desktop\resources\resources\win32\docker-cli-plugins\docker-compose.exe
-Vendor:   Docker Inc. v5.7.0 (reported by docker info ClientInfo.Plugins)
 SHA-256:  f5dc759702aec5c0602e247aa861d14853216e3f481c4eaaf83621a035ecf92f
 Signature: NotSigned
 ```
 
-Compose executes on this host, but the executed binary is the unsigned
-Rancher Desktop plugin already recorded in [COMPOSE.md](../../dev/local/COMPOSE.md).
-The trusted-tool requirement is therefore **not** satisfied by a signed
-artifact. This is an open item, not a clearance: Compose v5.7.0 is recorded
-as reported by that executable in that shell, and no Compose project was
-run.
+The earlier environment report recorded `docker compose version` as
+`v5.7.0`. The closeout recheck verified the Windows file path, SHA-256, and
+signature without executing it. This is the same unsigned binary recorded
+in the [App Control diagnosis](../../dev/local/COMPOSE.md). Compose approval
+remains pending until an approved tool path is verified. No Compose project
+was run.
 
 ## Gate results
 
-Recorded for PR [#83](https://github.com/amazen33/EdgePulse/pull/83) head
-`a35ccb7`, the last head before this documents-only commit. Each result is
-kept separate; the set is not green.
+Hosted results were verified for PR [#83](https://github.com/amazen33/EdgePulse/pull/83)
+head `4a144028f5d7273019935e6ea92d7356cb9461d5`.
 
 | Gate | Result |
 | --- | --- |
-| Hosted Java (`java-platform-bootstrap`) | Pass |
-| Naming (`naming-gate`) | Pass |
-| Release checks (`release-checks`) | Pass |
-| Licence (`licence-gate`) | Pass |
-| OpenShift render (`openshift-render`) | Pass |
-| Candidate assessment (`assess`) | Pass; report identifies the image blockers |
-| Changed paths (`changed-paths`) | Pass |
-| Supply chain (`supply-chain-gate`) | **Fail** |
-| Kind smoke (`kind-smoke`) | **Skipped** |
+| Hosted Java and naming | [Pass](https://github.com/amazen33/EdgePulse/actions/runs/49043348173); 214 identity and 61 contract tests, zero failures, errors or skips |
+| Offline Compose preflight | 11 tests passed both locally and in hosted Java; the local readiness check returned the expected blocked exit code 2 |
+| Release checks | [Pass](https://github.com/amazen33/EdgePulse/actions/runs/49043348161) |
+| Licence | [Pass](https://github.com/amazen33/EdgePulse/actions/runs/49043348168) |
+| OpenShift static render and changed paths | [Pass](https://github.com/amazen33/EdgePulse/actions/runs/49043348210) |
+| Candidate assessment | [Completed successfully](https://github.com/amazen33/EdgePulse/actions/runs/49043348175); report identifies the image blockers |
+| Supply chain | [**Fail**](https://github.com/amazen33/EdgePulse/actions/runs/49043348166); scan completed with 1,621 findings across six images |
+| Kind smoke | [**Skipped**](https://github.com/amazen33/EdgePulse/actions/runs/49043348210/job/150854854029) under the existing pause |
 
 The failing supply-chain gate and the skipped kind smoke block any claim of
 a green pipeline, promotion readiness or runtime readiness.
@@ -121,12 +116,10 @@ publication, cooling-off, scanning or qualification slips.
 
 ## Owner decisions still open
 
-1. Accept the unsigned Compose plugin as a local-only caveat, or require a
-   signed Compose path before any local run.
-2. Accept an evidence or candidate release only, with no stable tag.
-3. Continue the upstream watch above, and set the disposition for the
+1. Select a trusted Compose client and approve a validation-only session.
+2. Set the disposition for the
    ThingsBoard coverage gap after the exception expiry.
-4. Authorize any future local runtime run separately, with an operator,
+3. Authorize any future local runtime run separately, with an operator,
    inputs, actions, window and stop authority.
 
 ## Not authorized
