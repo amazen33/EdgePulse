@@ -60,9 +60,54 @@ Signature: NotSigned
 The earlier environment report recorded `docker compose version` as
 `v5.7.0`. The closeout recheck verified the Windows file path, SHA-256, and
 signature without executing it. This is the same unsigned binary recorded
-in the [App Control diagnosis](../../dev/local/COMPOSE.md). Compose approval
-remains pending until an approved tool path is verified. No Compose project
-was run.
+in the [App Control diagnosis](../../dev/local/COMPOSE.md). On 13 December
+the owner approved installing the signed Linux build recorded below, so an
+approved offline tool path now exists. Approval for anything that executes a
+project is still pending, and no Compose project has been run.
+
+### Signed Compose client, 13 December 2026
+
+Owner-approved scope: offline validation only. Installation changed no
+workload, image, pin or engine state.
+
+| Item | Value |
+| --- | --- |
+| Package | `docker-compose-plugin` `5.8.0-1~ubuntu.26.04~resolute` |
+| Source | Docker APT repository, suite `resolute`, key `9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88` |
+| Package SHA-256 | `0c4d949aa8508ddcebcbe62614c4879887d472c7031c8eb254b7439a6ec6c16f` |
+| Binary SHA-256 | `b8840f5008c447f41fce0a57ae3adeab42c89b1eb6e6012524bcabbfb4ffbaf6` |
+| Installed path | `/usr/libexec/docker/cli-plugins/docker-compose` |
+| Version | `v5.8.0`, confirmed by direct execution |
+| Embedded Go | `go1.27.4` |
+| Engine | none added; the package `Enhances: docker-ce-cli` only |
+
+The package `.deb` hash matched the signed `Packages` index before
+installation, and the installed binary hash matches the extracted artifact.
+
+Offline parse check, no engine write:
+
+```sh
+/usr/libexec/docker/cli-plugins/docker-compose \
+  -p edgepulse-review -f dev/local/compose.yaml config --quiet
+# exit 0
+```
+
+Dispatch note: `docker compose` still resolves to the Rancher bundled
+`v5.7.0` binary. The Ubuntu integration writes `cliPluginsExtraDirs` into
+`~/.docker/config.json`, pointing at the Rancher
+`resources\linux\docker-cli-plugins` directory, and that list outranks both
+`~/.docker/cli-plugins` and `DOCKER_CLI_PLUGIN_EXTRA_DIRS`; `docker info`
+reports the signed package under `ShadowedPaths`. An isolated `HOME` without
+that config resolved `docker compose` to the signed `v5.8.0` build, which
+confirms the precedence. Rancher rewrites the file on integration restart,
+so it was left untouched and the signed client is invoked by absolute path.
+The package also installs no `/usr/bin/docker-compose` symlink.
+
+The eligible build embeds `go1.27.4`, which carries six Go standard library
+advisories fixed only in `go1.27.5`. Installation therefore authorizes
+offline `config` parsing only. `up`, `run`, `build` and `pull` remain
+withheld, and runtime admission still needs a `go1.27.5` rebuild, a fresh
+scan and owner approval.
 
 ## Gate results
 
@@ -93,7 +138,8 @@ a green pipeline, promotion readiness or runtime readiness.
 - glibc below the Debian fixed version in the report-only PGDG probe; that
   probe is evidence, not gate clearance.
 - Unsigned Windows Compose plugin under an enforced Smart App Control
-  policy, with no per-app override.
+  policy, with no per-app override; the signed Ubuntu package above
+  substitutes for it in offline validation only.
 
 ## Pull request state
 
@@ -116,7 +162,8 @@ publication, cooling-off, scanning or qualification slips.
 
 ## Owner decisions still open
 
-1. Select a trusted Compose client and approve a validation-only session.
+1. Approve any Compose session that executes a project. The client is
+   selected and installed; only offline `config` parsing is authorized.
 2. Set the disposition for the
    ThingsBoard coverage gap after the exception expiry.
 3. Authorize any future local runtime run separately, with an operator,
@@ -129,38 +176,3 @@ project was started, built, published, promoted or deleted for this
 record. No exception, pin, licence record or milestone receipt changed.
 Smart App Control stays enabled. No stable `v2.0.0` tag follows from this
 note.
-
-### Compose client installed, 13 December 2026
-
-Owner-approved scope: offline validation only. No workload, image or engine
-state changed with the installation.
-
-| Item | Value |
-| --- | --- |
-| Package | `docker-compose-plugin` `5.8.0-1~ubuntu.26.04~resolute` |
-| Source | Docker APT repository, suite `resolute`, key `9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88` |
-| Package SHA-256 | `0c4d949aa8508ddcebcbe62614c4879887d472c7031c8eb254b7439a6ec6c16f` |
-| Binary SHA-256 | `b8840f5008c447f41fce0a57ae3adeab42c89b1eb6e6012524bcabbfb4ffbaf6` |
-| Installed path | `/usr/libexec/docker/cli-plugins/docker-compose` |
-| Version | `v5.8.0` by absolute invocation |
-| Embedded Go | `go1.27.4` |
-
-Offline check:
-
-```sh
-/usr/libexec/docker/cli-plugins/docker-compose \
-  -p edgepulse-review -f dev/local/compose.yaml config --quiet
-# exit 0
-```
-
-Dispatch note: `docker compose` still resolves to the Rancher bundled
-`v5.7.0` binary. The Rancher CLI's built-in plugin directory takes
-precedence, and `docker info` lists the signed package under
-`ShadowedPaths`. The package provides no `/usr/bin/docker-compose`
-symlink, so the signed client must be invoked by absolute path.
-
-The eligible build still embeds `go1.27.4`, which carries six Go standard
-library advisories fixed only in `go1.27.5`. Installation therefore
-authorizes offline `config` parsing only. `up`, `run`, `build` and `pull`
-remain withheld, and runtime admission still needs a `go1.27.5` rebuild, a
-fresh scan and owner approval.

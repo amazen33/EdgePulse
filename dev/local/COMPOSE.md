@@ -63,10 +63,28 @@ Windows Code Integrity event 3077 identifies the enforced
 `VerifiedAndReputableDesktop` policy. Docker's official Compose 5.3.1
 and 5.8.1 Windows executables were also unsigned after digest verification. Microsoft
 documents that Smart App Control has no per-app override. The Rancher
-path needs a Windows-trusted Compose build. Once one is available, confirm
-`docker compose version` and run `docker compose -p edgepulse-review -f dev/local/compose.yaml config --quiet`
-before verifying the Linux engine endpoint. The 11 Python preflight tests
-passed and readiness returned 2.
+path needs a Windows-trusted Compose build; none exists, so the Windows
+plugin stays unused. The 11 Python preflight tests passed and readiness
+returned 2.
+
+On 2026-12-13 the owner approved a signed Linux client for offline
+validation: `docker-compose-plugin` `5.8.0-1~ubuntu.26.04~resolute` from
+Docker's APT repository in the Ubuntu WSL distro, binary SHA-256
+`b8840f5008c447f41fce0a57ae3adeab42c89b1eb6e6012524bcabbfb4ffbaf6` at
+`/usr/libexec/docker/cli-plugins/docker-compose`. Rancher's Ubuntu
+integration writes `cliPluginsExtraDirs` into `~/.docker/config.json`, and
+that list outranks both the user plugin directory and
+`DOCKER_CLI_PLUGIN_EXTRA_DIRS`, so `docker compose` still dispatches to the
+bundled unsigned `v5.7.0`. Invoke the signed build by absolute path:
+
+```sh
+/usr/libexec/docker/cli-plugins/docker-compose \
+  -p edgepulse-review -f dev/local/compose.yaml config --quiet
+```
+
+That parse is the only authorized use. The build embeds `go1.27.4` with six
+Go standard library advisories fixed in `go1.27.5`, so `up`, `run`, `build`
+and `pull` need a rebuilt client, a fresh scan and owner approval.
 [Rancher bundled tools](https://docs.rancherdesktop.io/1.25/references/bundled-utilities/)
 [Docker Compose 5.8.1](https://github.com/docker/compose/releases/tag/v5.8.1)
 [Microsoft Smart App Control](https://support.microsoft.com/en-gb/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
