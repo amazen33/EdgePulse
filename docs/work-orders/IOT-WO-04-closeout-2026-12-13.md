@@ -129,3 +129,38 @@ project was started, built, published, promoted or deleted for this
 record. No exception, pin, licence record or milestone receipt changed.
 Smart App Control stays enabled. No stable `v2.0.0` tag follows from this
 note.
+
+### Compose client installed, 13 December 2026
+
+Owner-approved scope: offline validation only. No workload, image or engine
+state changed with the installation.
+
+| Item | Value |
+| --- | --- |
+| Package | `docker-compose-plugin` `5.8.0-1~ubuntu.26.04~resolute` |
+| Source | Docker APT repository, suite `resolute`, key `9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88` |
+| Package SHA-256 | `0c4d949aa8508ddcebcbe62614c4879887d472c7031c8eb254b7439a6ec6c16f` |
+| Binary SHA-256 | `b8840f5008c447f41fce0a57ae3adeab42c89b1eb6e6012524bcabbfb4ffbaf6` |
+| Installed path | `/usr/libexec/docker/cli-plugins/docker-compose` |
+| Version | `v5.8.0` by absolute invocation |
+| Embedded Go | `go1.27.4` |
+
+Offline check:
+
+```sh
+/usr/libexec/docker/cli-plugins/docker-compose \
+  -p edgepulse-review -f dev/local/compose.yaml config --quiet
+# exit 0
+```
+
+Dispatch note: `docker compose` still resolves to the Rancher bundled
+`v5.7.0` binary. The Rancher CLI's built-in plugin directory takes
+precedence, and `docker info` lists the signed package under
+`ShadowedPaths`. The package provides no `/usr/bin/docker-compose`
+symlink, so the signed client must be invoked by absolute path.
+
+The eligible build still embeds `go1.27.4`, which carries six Go standard
+library advisories fixed only in `go1.27.5`. Installation therefore
+authorizes offline `config` parsing only. `up`, `run`, `build` and `pull`
+remain withheld, and runtime admission still needs a `go1.27.5` rebuild, a
+fresh scan and owner approval.

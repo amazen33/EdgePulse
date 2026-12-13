@@ -15,7 +15,7 @@ Sections `0.3.0` to `1.0.0` are back-filled from the IOT-EE milestone tags (tag 
   for 13 December 2026. Rancher Desktop runs Moby with Kubernetes disabled
   and the Ubuntu integration enabled; the Docker API answered as server
   `29.9.2`; `docker compose version` reported `v5.7.0` from the unsigned
-  Rancher plugin, so Compose approval stays pending; zero workloads run and
+  Rancher plugin, so Compose approval stays pending for runtime; a signed `docker-compose-plugin` 5.8.0 is installed in Ubuntu WSL for offline `config` validation only; zero workloads run and
   28 exited Kubernetes containers are retained. Static gate results are
   recorded separately, including the supply-chain failure and the skipped
   kind smoke. No service, image, pin, exception, licence record or
