@@ -11,15 +11,32 @@ milestone. [ADR 0029](../adr/0029-local-edgepulse-development.md) and the
 
 ```text
 Static gate results recorded.
-Rancher engine verified, Compose approval pending.
+Current Rancher engine is containerd. Kubernetes and the proxy are disabled.
+The December 13 offline Compose parse remains recorded.
 ```
 
 ## Rancher Desktop environment
 
-Read-only inspection from PowerShell. No workload was started, stopped,
-installed or reconfigured to produce this record.
+### Latest read-only host check, 13 December 2026
 
-| Item | Verified value |
+| Item | Verified state |
+| --- | --- |
+| Rancher engine | `containerd` |
+| Built-in Kubernetes | Disabled |
+| Rancher WSL proxy | Disabled. No proxy address configured. |
+| WSL | Ubuntu integration enabled. Ubuntu stopped. `rancher-desktop` running. |
+| Windows Docker API | The `default` context points at `npipe:////./pipe/docker_engine`. The pipe is unavailable. |
+| Smart App Control | Enabled |
+
+`rdctl list-settings`, `wsl --list --verbose` and the Docker version query
+were read-only. This check left the engine and Ubuntu state as found. The
+container counts below describe the earlier Moby snapshot. A future Moby
+session needs a fresh endpoint and container check under the existing
+approval process.
+
+### Earlier Moby preflight snapshot, 13 December 2026
+
+| Item | Verified value at that check |
 | --- | --- |
 | Rancher Desktop client | `v1.25.0` |
 | Container engine | `moby` |
@@ -84,7 +101,10 @@ workload, image, pin or engine state.
 The package `.deb` hash matched the signed `Packages` index before
 installation, and the installed binary hash matches the extracted artifact.
 
-Offline parse check, no engine write:
+Recorded offline parse on 13 December 2026, before the later engine check.
+The exact Compose file parsed with exit code 0. The latest host check did
+not repeat the parse.
+
 
 ```sh
 /usr/libexec/docker/cli-plugins/docker-compose \
