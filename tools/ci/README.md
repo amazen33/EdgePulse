@@ -100,6 +100,10 @@ candidate comparisons are artifacts only; they do not create a second issue,
 change locks or execute candidate code. Missing verifiable candidates remain
 explicitly unavailable. The upstream watch's isolated scan/retry behavior is
 retained. No exception, pin, scanner failure or required check is bypassed.
+When exception-ledger validation fails, the scan still emits a failed
+`report.json`/`report.md` with the validation error and current findings
+evaluated without exceptions, so the trusted reporter can update the issue and
+the gate still fails.
 
 GitHub API reads use the workflow's read-only token to avoid the shared
 runner's anonymous rate limit. The adapter attaches it only to HTTPS requests

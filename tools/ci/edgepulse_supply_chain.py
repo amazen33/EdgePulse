@@ -317,11 +317,37 @@ def evaluate(result, exceptions, kev, root, state=None, on=None, harness_guard=N
     return report
 
 
+def evaluate_for_report(result, exceptions, kev, root, state=None, on=None, harness_guard=None, staleness=None):
+    """Keep evaluating findings when the exception ledger itself blocks.
+
+    Invalid or expired exceptions still fail the gate, but the nightly artifact
+    must contain a report so the issue writer can publish the current state.
+    """
+    try:
+        return evaluate(result, exceptions, kev, root, state, on, harness_guard, staleness)
+    except ValueError as error:
+        try:
+            report = evaluate(result, {'version':1, 'exceptions':[]}, kev, root, state, on,
+                              harness_guard, staleness)
+        except ValueError:
+            raise error
+        report['status'] = 'failed'
+        report['exceptionError'] = str(error)
+        return report
+
+
 def report_files(report, out):
     """ADR 0028: put the compact harness section first, also in the nightly issue."""
     original = sc.markdown
+    def markdown(value):
+        body = harness.markdown(value)+'\n'+original(value)
+        if value.get('exceptionError'):
+            lines = body.splitlines()
+            lines[1:1] = ['', '**Exception validation failure:** `'+sc.safe(value['exceptionError'])+'`']
+            body = '\n'.join(lines)+'\n'
+        return body
     try:
-        sc.markdown = lambda value: harness.markdown(value)+'\n'+original(value)
+        sc.markdown = markdown
         sc.report_files(report, out)
     finally:
         sc.markdown = original
@@ -490,8 +516,9 @@ def run(root, tools_path, out, cache, base=None):
     (out/'kev.json').write_bytes(raw)
     with github_reads():
         state, link = sc.previous_state(REPOSITORY)
-    report = evaluate(result, sc.read(root/'security/vulnerability-exceptions.json'), json.loads(raw), root,
-                      state if link else None, harness_guard=guard, staleness=staleness)
+    report = evaluate_for_report(result, sc.read(root/'security/vulnerability-exceptions.json'),
+                                 json.loads(raw), root, state if link else None,
+                                 harness_guard=guard, staleness=staleness)
     report['trackingIssue'] = link
     report['kev']['downloadSHA256'] = sc.sha(raw)
     report['reviewedSBOMs'] = canonical_sboms(plan, out)
