@@ -81,6 +81,46 @@ class PlantedViolations(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Expired/invalid exception lifetime'):
             ep.evaluate(result(v), {'version':1,'exceptions':[exception]}, KEV, ep.ROOT, on=ON)
 
+    def test_blocked_exception_ledger_still_produces_a_failed_report(self):
+        v = finding()
+        exception = {k:v[k] for k in ('target','package','version','vulnerability','severity')}
+        exception.update(owner='SYNTHETIC-owner', approvedBy='SYNTHETIC-owner', workOrder='IOT-WO-99',
+                         createdOn='2026-09-01', expires='2026-09-10', reason='SYNTHETIC expired test evidence.')
+        report = ep.evaluate_for_report(result(v), {'version':1,'exceptions':[exception]}, KEV, ep.ROOT, on=ON)
+        self.assertEqual(report['status'], 'failed')
+        self.assertIn('Expired/invalid exception lifetime', report['exceptionError'])
+        self.assertIsNone(report['findings'][0]['exception'])
+        self.assertTrue(report['findings'][0]['blocked'])
+
+    def test_valid_exception_is_not_downgraded_by_the_reporting_fallback(self):
+        v = finding()
+        exception = {k:v[k] for k in ('target','package','version','vulnerability','severity')}
+        exception.update(owner='SYNTHETIC-owner', approvedBy='SYNTHETIC-owner', workOrder='IOT-WO-08',
+                         createdOn=ON.isoformat(), expires=(ON+timedelta(days=10)).isoformat(),
+                         reason='SYNTHETIC report fallback preservation test.',
+                         controls=['security/evidence/vulnerability-exceptions/tb-openjdk-25-high-2026-10-31.md'])
+        report = ep.evaluate_for_report(result(v), {'version':1,'exceptions':[exception]}, KEV, ep.ROOT, on=ON)
+        self.assertEqual(report['status'], 'passed')
+        self.assertNotIn('exceptionError', report)
+        self.assertEqual(report['findings'][0]['exception']['vulnerability'], v['vulnerability'])
+
+    def test_failed_report_artifact_records_the_exception_failure(self):
+        v = finding()
+        exception = {k:v[k] for k in ('target','package','version','vulnerability','severity')}
+        exception.update(owner='SYNTHETIC-owner', approvedBy='SYNTHETIC-owner', workOrder='IOT-WO-99',
+                         createdOn='2026-09-01', expires='2026-09-10', reason='SYNTHETIC expired test evidence.')
+        report = ep.evaluate_for_report(result(v), {'version':1,'exceptions':[exception]}, KEV, ep.ROOT, on=ON)
+        report['testHarness'] = {'pausedInputs':[], 'staleness':[], 'targets':[]}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            ep.report_files(report, out)
+            saved = json.loads((out/'report.json').read_text(encoding='utf-8'))
+            markdown = (out/'report.md').read_text(encoding='utf-8')
+        self.assertEqual(saved['status'], 'failed')
+        self.assertIn('Expired/invalid exception lifetime', saved['exceptionError'])
+        self.assertIn('Exception validation failure', markdown)
+        self.assertIn('Expired/invalid exception lifetime', markdown)
+
     def test_no_fix_is_report_only_and_does_not_get_an_exception(self):
         v = finding('Critical', False)
         report = ep.evaluate(result(v), EMPTY, KEV, ep.ROOT, on=ON)
