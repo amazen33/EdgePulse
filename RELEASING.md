@@ -41,7 +41,8 @@ The project `<version>` in the root `pom.xml` holds the **next release's base ve
 ## Rules
 
 - **Tags are immutable.** That includes the historical ones.
-- **Every change goes through a PR.** `main` and `release/*` require `release-checks` and `java-platform-bootstrap`.
+- **Every change goes through a PR.** `main` and `release/*` use the `main-and-release` ruleset and require `java-platform-bootstrap`, `licence-gate`, `naming-gate`, `release-checks` and `supply-chain-gate`.
+- **`develop` is a non-release integration branch.** See [develop integration](docs/develop-integration.md). Its `develop-integration` ruleset requires a PR plus `java-platform-bootstrap`, `licence-gate`, `naming-gate` and `release-checks`; `supply-chain-gate` still runs and remains visible but is not required there while the shared image baseline is blocked. It grants no deployment or release authority, and promotion to `main` or `release/*` still requires the full strict ruleset.
 - **Every PR updates `CHANGELOG.md` under `[Unreleased]`**, or carries the label `changelog:skip` with a reason.
 
 The rulesets are in `.github/rulesets/`.
